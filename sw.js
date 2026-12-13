@@ -1,4 +1,4 @@
-const CACHE = 'motojornal-redes-v1';
+const CACHE = 'motojornal-redes-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo.svg','icons/icon.svg',
   'icons/icon.svg'];
 

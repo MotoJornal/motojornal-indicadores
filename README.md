@@ -1,4 +1,4 @@
-# Motojornal · Redes Sociais
+# Motojornal - indicadores
 
 App instalável (Android e iPhone) para a equipa acompanhar a evolução e o alcance dos canais da Revista Motojornal: YouTube, Instagram e Facebook.
 
