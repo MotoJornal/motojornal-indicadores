@@ -442,8 +442,15 @@ if(/iPhone|iPad/.test(navigator.userAgent)&&!window.navigator.standalone){
   b.innerHTML='<b>Instalar no iPhone:</b> toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.';
 }
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js')
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(refreshing) return;
+    refreshing=true;
+    window.location.reload();
+  });
+  navigator.serviceWorker.register('sw.js?v=5')
     .then(async registration=>{
+      await registration.update().catch(()=>{});
       if('Notification' in window&&Notification.permission==='granted')
         await registerPeriodicUpdateCheck(registration);
     })

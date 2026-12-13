@@ -1,4 +1,4 @@
-const CACHE = 'motojornal-redes-v4';
+const CACHE = 'motojornal-redes-v5';
 const STATE_CACHE = 'motojornal-notification-state';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo.svg', 'icons/icon.svg'];
 
@@ -15,19 +15,26 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.pathname.endsWith('data.json')) {
-    // Dados: rede primeiro, cache como reserva offline.
-    e.respondWith(fetch(e.request)
-      .then(r => {
-        const copy = r.clone();
-        caches.open(CACHE).then(c => c.put('data.json', copy));
-        return r;
-      })
-      .catch(() => caches.match('data.json')));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
+  if (url.origin !== self.location.origin) return;
+
+  // Rede primeiro para a app instalada receber logo as novas versões.
+  // A cache fica apenas como reserva quando não há ligação.
+  e.respondWith(fetch(e.request)
+    .then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE).then(cache => cache.put(e.request, copy));
+      }
+      return response;
+    })
+    .catch(async () => {
+      const cached = await caches.match(e.request, { ignoreSearch: true });
+      if (cached) return cached;
+      if (e.request.mode === 'navigate') return caches.match('./');
+      throw new Error('Sem ligação e sem cópia em cache.');
+    }));
 });
 
 async function checkForDailyUpdate() {
