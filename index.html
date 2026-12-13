@@ -273,6 +273,10 @@ function viewMais(){
       ${chart()}
     </section>
     ${growth}
+    <div class="note"><span class="tag">NOTIFICAÇÕES</span>
+      <p style="margin:0" id="notif-status">${notificationStatus()}</p>
+      <button class="cta" onclick="enableNotifications()">Ativar notificações →</button>
+    </div>
     <div class="note"><span class="tag">INSTALAR NO TELEMÓVEL</span>
       <p style="margin:0"><b>Android:</b> abre o link no Chrome e toca em <b>Instalar</b> ou em ⋮ → <b>Adicionar ao ecrã principal</b>.</p>
       <p><b>iPhone:</b> abre o link no Safari e toca em <b>Partilhar → Adicionar ao ecrã principal</b>, com <b>Abrir como app web</b> ligado.</p>
@@ -298,6 +302,66 @@ function renderSearch(){
   $('#content').innerHTML=`<div class="section-head"><h2>Resultados</h2></div>`+
     (all.length?all.map(p=>postCard(p,p.src)).join(''):'<div class="note">Sem conteúdos com esse texto.</div>');
 }
+function notificationStatus(){
+  if(!('Notification' in window)||!('serviceWorker' in navigator))
+    return 'Este navegador não suporta notificações da app.';
+  if(Notification.permission==='granted')
+    return 'Notificações ativadas neste telemóvel. Avisamos quando os números diários forem atualizados.';
+  if(Notification.permission==='denied')
+    return 'As notificações estão bloqueadas. Ativa-as nas definições da app ou do Chrome.';
+  return 'Recebe um aviso neste telemóvel quando os números diários forem atualizados.';
+}
+async function setNotifiedUpdate(updatedAt){
+  if(!updatedAt||!('caches' in window)) return;
+  const cache=await caches.open('motojornal-notification-state');
+  await cache.put('last-notified-update',new Response(updatedAt));
+}
+async function registerPeriodicUpdateCheck(registration){
+  if(!registration.periodicSync) return false;
+  try{
+    await registration.periodicSync.register('motojornal-update-check',{
+      minInterval:12*60*60*1000
+    });
+    return true;
+  }catch(e){ return false; }
+}
+async function enableNotifications(){
+  const status=$('#notif-status');
+  if(!('Notification' in window)||!('serviceWorker' in navigator)){
+    if(status) status.textContent='Este navegador não suporta notificações da app.';
+    return;
+  }
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted'){
+    if(status) status.textContent=notificationStatus();
+    return;
+  }
+  const registration=await navigator.serviceWorker.ready;
+  if(DATA) await setNotifiedUpdate(DATA.updated_at);
+  await registerPeriodicUpdateCheck(registration);
+  await registration.showNotification('Motojornal - indicadores',{
+    body:'Notificações ativadas. Avisamos depois da atualização diária.',
+    icon:'icons/icon.svg',badge:'icons/icon.svg',tag:'motojornal-notifications-on',
+    data:{url:'./'}
+  });
+  if(status) status.textContent=notificationStatus();
+}
+async function maybeNotifyUpdate(){
+  if(!DATA||!('Notification' in window)||Notification.permission!=='granted') return;
+  if(!document.hidden) return;
+  const cache=await caches.open('motojornal-notification-state');
+  const previous=await cache.match('last-notified-update');
+  const previousAt=previous?await previous.text():null;
+  if(!previousAt){ await setNotifiedUpdate(DATA.updated_at); return; }
+  if(previousAt===DATA.updated_at) return;
+  const registration=await navigator.serviceWorker.ready;
+  await registration.showNotification('Motojornal - indicadores',{
+    body:'Os números de hoje já foram atualizados.',
+    icon:'icons/icon.svg',badge:'icons/icon.svg',tag:'motojornal-daily-update',
+    data:{url:'./'}
+  });
+  await setNotifiedUpdate(DATA.updated_at);
+}
 async function load(manual){
   try{
     const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
@@ -305,6 +369,7 @@ async function load(manual){
     const d=new Date(DATA.updated_at);
     $('#updated').textContent='Atualizado '+d.toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
     render();
+    maybeNotifyUpdate().catch(()=>{});
   }catch(e){
     $('#updated').textContent='Sem ligação aos dados';
     if(!DATA) $('#content').innerHTML='<div class="note">Não foi possível carregar os números. Verifica a ligação e toca em Atualizar.</div>';
@@ -319,7 +384,14 @@ if(/iPhone|iPad/.test(navigator.userAgent)&&!window.navigator.standalone){
   const b=$('#install'); b.style.display='block';
   b.innerHTML='<b>Instalar no iPhone:</b> toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.';
 }
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js')
+    .then(async registration=>{
+      if('Notification' in window&&Notification.permission==='granted')
+        await registerPeriodicUpdateCheck(registration);
+    })
+    .catch(()=>{});
+}
 renderChrome(); load();
 setInterval(load,5*60*1000);
 </script>
