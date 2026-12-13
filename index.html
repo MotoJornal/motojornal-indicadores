@@ -67,6 +67,12 @@ main{padding:18px 16px 8px}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 12px}
 .section-head h2{font-size:25px;font-weight:900;letter-spacing:-.4px;margin:0}
 .section-head span{font-size:13px;color:#D7E1E7;text-decoration:underline;cursor:pointer}
+.sortbar{display:flex;gap:8px;margin:-2px -16px 14px 0;overflow-x:auto;padding-right:16px;scrollbar-width:none}
+.sortbar::-webkit-scrollbar{display:none}
+.sortbar button{flex:0 0 auto;background:var(--card2);border:1px solid #334A54;color:#fff;
+  font:inherit;font-weight:700;font-size:13.5px;padding:10px 15px;border-radius:999px;cursor:pointer}
+.sortbar button.active{background:var(--yellow);color:var(--ink);font-weight:900;border-color:var(--yellow)}
+.sort-note{font-size:12px;color:var(--muted2);margin:-6px 0 12px}
 .post{display:flex;justify-content:space-between;gap:14px;background:var(--card);
   border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
 .post .src{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--muted)}
@@ -128,6 +134,7 @@ const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
 let DATA=null, VIEW='resumo', installEvent=null;
+const SORTS={resumo:'recent',youtube:'popular-desc',instagram:'recent',facebook:'recent'};
 
 const ICONS={
   resumo:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -213,13 +220,36 @@ function postCard(p,src,bigLabel='GOSTOS'){
     <div class="big">${fmt(p.views!=null?p.views:p.likes)}<small>${p.views!=null?'VIEWS':bigLabel}</small></div></a>`;
 }
 function stat(n,t,s=''){return `<div class="stat"><div class="n">${n}</div><div class="t">${t}</div>${s?`<div class="s">${s}</div>`:''}</div>`;}
+function popularity(p){ return p.views!=null?p.views:(p.likes||0); }
+function sortedItems(items,view){
+  const sort=SORTS[view]||'recent';
+  return [...items].sort((a,b)=>{
+    const dateA=a.date||'', dateB=b.date||'';
+    if(sort==='recent') return dateB.localeCompare(dateA)||popularity(b)-popularity(a);
+    if(sort==='oldest') return dateA.localeCompare(dateB)||popularity(b)-popularity(a);
+    if(sort==='popular-asc') return popularity(a)-popularity(b)||dateB.localeCompare(dateA);
+    return popularity(b)-popularity(a)||dateB.localeCompare(dateA);
+  });
+}
+function setSort(view,sort){ SORTS[view]=sort; render(); }
+function sortControls(view,popularLabel='Mais vistos',unpopularLabel='Menos vistos'){
+  const options=[
+    ['popular-desc',popularLabel],
+    ['popular-asc',unpopularLabel],
+    ['recent','Mais recentes'],
+    ['oldest','Mais antigos']
+  ];
+  return `<div class="sortbar" aria-label="Ordenar conteúdos">${options.map(([id,label])=>
+    `<button class="${SORTS[view]===id?'active':''}" onclick="setSort('${view}','${id}')">${label}</button>`).join('')}</div>`;
+}
 
 function viewResumo(){
   const ig=DATA.instagram, fb=DATA.facebook, yt=DATA.youtube;
-  const recent=[
-    ...ig.posts.slice(0,8).map(p=>({...p,src:'INSTAGRAM'})),
-    ...fb.posts.slice(0,8).map(p=>({...p,src:'FACEBOOK'}))
-  ].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+  const contents=sortedItems([
+    ...ig.posts.map(p=>({...p,src:'INSTAGRAM'})),
+    ...fb.posts.map(p=>({...p,src:'FACEBOOK'})),
+    ...yt.videos.map(p=>({...p,src:'YOUTUBE'}))
+  ],'resumo').slice(0,10);
   const ytStat = yt.status==='ok'
     ? stat(fmt(yt.views_total),'YouTube · views',fmt(yt.videos.length)+' vídeos · '+fmt(yt.likes_total)+' gostos')
     : stat('—','YouTube','Ligação em preparação');
@@ -240,8 +270,10 @@ function viewResumo(){
     ${[['youtube','YouTube'],['instagram','Instagram'],['facebook','Facebook'],['mais','Evolução']].map(([id,lb])=>
       `<button class="shortcut" onclick="show('${id==='mais'?'resumo':id}')">${ICONS[id==='mais'?'evolucao':id]}<div class="lb">${lb}</div></button>`).join('')}
   </div>
-  <div class="section-head"><h2>Últimos conteúdos</h2><span onclick="show('instagram')">Ver todos ›</span></div>
-  ${recent.map(p=>postCard(p,p.src)).join('')}`;
+  <div class="section-head"><h2>Conteúdos</h2></div>
+  ${sortControls('resumo')}
+  <div class="sort-note">No YouTube ordenamos por visualizações; no Instagram e Facebook, por gostos/reações.</div>
+  ${contents.map(p=>postCard(p,p.src,p.src==='FACEBOOK'?'REAÇÕES':'GOSTOS')).join('')}`;
 }
 function viewYouTube(){
   const yt=DATA.youtube;
@@ -254,7 +286,7 @@ function viewYouTube(){
     ${yt.videos.map(v=>`<a class="post" href="${esc(v.url)}" target="_blank" rel="noopener">
       <div><div class="src">YOUTUBE</div><div class="title">${esc(v.title)}</div>
       <div class="meta">Abrir no YouTube ›</div></div><div class="big">▶</div></a>`).join('')}`;
-  const top=[...yt.videos].sort((a,b)=>(b.views||0)-(a.views||0));
+  const videos=sortedItems(yt.videos,'youtube');
   return `
     <section class="hero"><span class="tag">YOUTUBE</span>
       <h1>${fmt(yt.views_total)} visualizações</h1>
@@ -263,8 +295,9 @@ function viewYouTube(){
         'Visualizações atuais dos vídeos publicados em cada mês, nos últimos 12 meses. Os vídeos mais antigos tiveram mais tempo para acumular visualizações.',
         'visualizações')}
     </section>
-    <div class="section-head"><h2>Mais vistos</h2></div>
-    ${top.slice(0,20).map(v=>postCard(v,'YOUTUBE')).join('')}`;
+    <div class="section-head"><h2>Vídeos</h2></div>
+    ${sortControls('youtube')}
+    ${videos.slice(0,20).map(v=>postCard(v,'YOUTUBE')).join('')}`;
 }
 function viewInstagram(){
   const ig=DATA.instagram;
@@ -282,8 +315,9 @@ function viewInstagram(){
       ${stat(fmt(avg),'Gostos por publicação','média das recentes')}
       ${stat(fmt(top?top.likes:0),'Melhor publicação',top?dFmt(top.date):'')}
     </div>
-    <div class="section-head"><h2>Publicações recentes</h2></div>
-    ${ig.posts.slice(0,20).map(p=>postCard(p,'INSTAGRAM')).join('')}`;
+    <div class="section-head"><h2>Publicações</h2></div>
+    ${sortControls('instagram','Mais gostos','Menos gostos')}
+    ${sortedItems(ig.posts,'instagram').slice(0,20).map(p=>postCard(p,'INSTAGRAM')).join('')}`;
 }
 function viewFacebook(){
   const fb=DATA.facebook;
@@ -301,8 +335,9 @@ function viewFacebook(){
       ${stat(fmt(avg),'Reações por publicação','média das conhecidas')}
       ${stat(fmt(top?top.likes:0),'Melhor publicação',top?dFmt(top.date):'')}
     </div>
-    <div class="section-head"><h2>Publicações recentes</h2></div>
-    ${fb.posts.slice(0,20).map(p=>postCard(p,'FACEBOOK','REAÇÕES')).join('')}
+    <div class="section-head"><h2>Publicações</h2></div>
+    ${sortControls('facebook','Mais reações','Menos reações')}
+    ${sortedItems(fb.posts,'facebook').slice(0,20).map(p=>postCard(p,'FACEBOOK','REAÇÕES')).join('')}
     <div class="note"><span class="tag">NOTA</span><br>Sem acesso à gestão da Página, o Facebook mostra as <b>publicações conhecidas</b> e as suas reações. Uma publicação muito recente pode demorar a aparecer.</div>`;
 }
 function viewMais(){
@@ -448,7 +483,7 @@ if('serviceWorker' in navigator){
     refreshing=true;
     window.location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=5')
+  navigator.serviceWorker.register('sw.js?v=6')
     .then(async registration=>{
       await registration.update().catch(()=>{});
       if('Notification' in window&&Notification.permission==='granted')
