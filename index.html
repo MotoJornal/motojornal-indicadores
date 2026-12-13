@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motojornal · Redes Sociais</title>
+<meta name="description" content="Evolução e alcance dos canais da Revista Motojornal: YouTube, Instagram e Facebook.">
+<meta name="theme-color" content="#FFED00">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Motojornal">
+<style>
+:root{
+  --yellow:#FFED00; --ink:#06171D; --bg:#0E1F26; --card:#162A33; --card2:#182C33;
+  --line:#2E4550; --muted:#AFC2CC; --muted2:#B9C8D0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:#fff;
+  font-family:Arial,Helvetica,sans-serif}
+body{max-width:560px;margin:0 auto;padding-bottom:96px}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:var(--yellow);height:88px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  padding-top:env(safe-area-inset-top)}
+header img{width:178px;height:54px;object-fit:contain;display:block}
+.icon-btn{background:none;border:0;padding:6px;cursor:pointer;color:var(--ink)}
+main{padding:18px 16px 8px}
+.label-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:2.2px;color:#D7E1E7}
+.updated{font-size:12px;color:var(--muted2);white-space:nowrap}
+.updated button{background:none;border:0;color:#fff;font-size:12px;padding:0;cursor:pointer;text-decoration:underline}
+.chips{display:flex;gap:9px;margin:16px -16px 16px 0;overflow-x:auto;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:var(--card2);border:1px solid #334A54;color:#fff;
+  font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;cursor:pointer}
+.chip.active{background:var(--yellow);color:var(--ink);font-weight:800;border-color:var(--yellow)}
+.hero{background:linear-gradient(165deg,#46545C 0%,#223842 42%,#101F27 100%);
+  border:1px solid #334A54;border-radius:22px;padding:20px}
+.tag{display:inline-block;background:var(--yellow);color:var(--ink);font-size:11px;
+  font-weight:900;letter-spacing:1.2px;padding:7px 10px;border-radius:7px}
+.hero h1{font-size:29px;font-weight:900;line-height:1.13;letter-spacing:-.4px;margin:16px 0 10px}
+.hero p{font-size:15px;line-height:1.5;color:#DCE6EB;margin:0}
+.cta{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:900;
+  font-size:16px;padding:14px 20px;border-radius:12px;margin-top:14px;border:0;cursor:pointer}
+.chart{margin:16px 0 2px}
+.chart .bars{display:flex;align-items:flex-end;gap:10px;height:92px;border-bottom:1px solid #49616D;padding:0 2px}
+.chart .bar{flex:1;background:var(--yellow);border-radius:6px 6px 0 0;min-height:4px}
+.chart .bar.dim{background:#49616D}
+.chart .x{display:flex;gap:10px;margin-top:7px}
+.chart .x span{flex:1;text-align:center;font-size:10.5px;color:var(--muted)}
+.chart .cap{font-size:12px;color:var(--muted2);margin-top:9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px}
+.stat .n{font-size:27px;font-weight:900;letter-spacing:-.4px}
+.stat .n small{font-size:15px;color:var(--yellow)}
+.stat .t{font-size:12px;font-weight:800;letter-spacing:1.4px;color:var(--muted);margin-top:5px;text-transform:uppercase}
+.stat .s{font-size:12.5px;color:var(--muted2);margin-top:4px;line-height:1.4}
+.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;text-align:center}
+.shortcut{background:var(--card);border:1px solid var(--line);border-radius:17px;
+  padding:17px 2px 14px;cursor:pointer;color:#fff;width:100%}
+.shortcut .lb{font-size:12.5px;font-weight:800;margin-top:8px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 12px}
+.section-head h2{font-size:25px;font-weight:900;letter-spacing:-.4px;margin:0}
+.section-head span{font-size:13px;color:#D7E1E7;text-decoration:underline;cursor:pointer}
+.post{display:flex;justify-content:space-between;gap:14px;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
+.post .src{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--muted)}
+.post .title{font-size:16.5px;font-weight:800;line-height:1.32;margin-top:6px}
+.post .meta{font-size:13px;color:var(--muted2);margin-top:7px}
+.post .big{font-size:25px;font-weight:900;color:var(--yellow);white-space:nowrap;text-align:right}
+.post .big small{display:block;font-size:10.5px;color:var(--muted);font-weight:800;letter-spacing:1.2px;margin-top:2px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;
+  font-size:14px;line-height:1.55;color:#DCE6EB;margin-top:14px}
+.note b{color:#fff}
+.note .tag{margin-bottom:10px}
+.view{display:none}
+.view.active{display:block}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;
+  background:var(--card);border-top:1px solid #263F4A;display:grid;
+  grid-template-columns:repeat(5,1fr);text-align:center;padding:10px 4px calc(13px + env(safe-area-inset-bottom));z-index:20}
+nav button{background:none;border:0;color:#fff;cursor:pointer;padding:0;font-family:inherit}
+nav .pill{display:inline-flex;border-radius:13px;padding:7px 17px;color:#fff}
+nav button.active .pill{background:var(--yellow);color:var(--ink)}
+nav .lb{font-size:12px;font-weight:700;margin-top:6px}
+#install{display:none;margin-top:14px}
+#searchbar{display:none;margin:14px 0 4px}
+#searchbar input{width:100%;background:var(--card2);border:1px solid #334A54;border-radius:14px;
+  color:#fff;font-size:16px;padding:14px 16px;outline:none}
+#searchbar input:focus{border-color:var(--yellow)}
+ol.steps{margin:8px 0 0;padding-left:20px}
+ol.steps li{margin:6px 0}
+footer{padding:22px 16px 6px;font-size:12px;color:var(--muted);line-height:1.5;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <button class="icon-btn" aria-label="Mais opções" onclick="show('mais')">
+    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <img src="logo.svg" alt="moto Jornal">
+  <button class="icon-btn" aria-label="Pesquisar conteúdos" onclick="toggleSearch()">
+    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+  </button>
+</header>
+
+<main>
+  <div class="label-row">
+    <div class="kicker">O ALCANCE DAS REDES</div>
+    <div class="updated"><span id="updated">A carregar…</span> · <button onclick="load(true)">Atualizar</button></div>
+  </div>
+  <div id="searchbar"><input id="q" type="search" placeholder="Pesquisar conteúdos…" oninput="renderSearch()"></div>
+  <div class="chips" id="chips"></div>
+  <div id="install" class="note"></div>
+  <div id="content"></div>
+</main>
+<footer>Indicadores públicos recolhidos automaticamente.<br>O alcance e as impressões oficiais só estão nas contas de quem gere cada canal.</footer>
+
+<nav id="bottomnav"></nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
+let DATA=null, VIEW='resumo', installEvent=null;
+
+const ICONS={
+  resumo:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  youtube:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>',
+  instagram:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+  facebook:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5h-2a2 2 0 0 0-2 2v8M9.5 13h4" stroke-linecap="round"/></svg>',
+  evolucao:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+  mais:'<svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'
+};
+const TABS=[['resumo','Resumo'],['youtube','YouTube'],['instagram','Instagram'],['facebook','Facebook'],['mais','Mais']];
+
+function renderChrome(){
+  $('#chips').innerHTML=TABS.slice(0,4).map(([id,lb])=>
+    `<button class="chip ${VIEW===id?'active':''}" onclick="show('${id}')">${lb}</button>`).join('');
+  $('#bottomnav').innerHTML=TABS.map(([id,lb])=>
+    `<button class="${VIEW===id?'active':''}" onclick="show('${id}')"><span class="pill">${ICONS[id]}</span><div class="lb">${lb}</div></button>`).join('');
+}
+function show(v){VIEW=v;$('#q').value='';renderChrome();render();window.scrollTo({top:0,behavior:'smooth'});}
+function toggleSearch(){const b=$('#searchbar');b.style.display=b.style.display==='block'?'none':'block';if(b.style.display==='block')$('#q').focus();}
+
+function weeklyLikes(){
+  const posts=[...DATA.instagram.posts,...DATA.facebook.posts];
+  const weeks=[];
+  const now=new Date(); now.setHours(12,0,0,0);
+  for(let i=5;i>=0;i--){
+    const end=new Date(now); end.setDate(end.getDate()-i*7);
+    const start=new Date(end); start.setDate(start.getDate()-6);
+    const likes=posts.filter(p=>{const d=new Date(p.date+'T12:00:00');return d>=start&&d<=end;})
+                     .reduce((s,p)=>s+(p.likes||0),0);
+    weeks.push({label:dFmt(start.toISOString().slice(0,10)),likes});
+  }
+  return weeks;
+}
+function chart(){
+  const w=weeklyLikes(), max=Math.max(...w.map(x=>x.likes),1);
+  return `<div class="chart"><div class="bars">${w.map((x,i)=>
+    `<div class="bar ${i<w.length-1?'dim':''}" style="height:${Math.max(4,x.likes/max*100)}%" title="${fmt(x.likes)} gostos"></div>`).join('')}</div>
+    <div class="x">${w.map(x=>`<span>${x.label}</span>`).join('')}</div>
+    <div class="cap">Gostos dos conteúdos publicados por semana (Instagram + Facebook). Semana atual: <b style="color:#fff">${fmt(w[w.length-1].likes)}</b>.</div></div>`;
+}
+function postCard(p,src,bigLabel='GOSTOS'){
+  return `<a class="post" href="${esc(p.url)}" target="_blank" rel="noopener">
+    <div><div class="src">${src} · ${dFmt(p.date)}</div>
+    <div class="title">${esc(p.title||'Publicação')}</div>
+    <div class="meta">${fmt(p.likes)} gostos · ${fmt(p.comments)} comentários${p.views!=null?' · '+fmt(p.views)+' visualizações':''}</div></div>
+    <div class="big">${fmt(p.views!=null?p.views:p.likes)}<small>${p.views!=null?'VIEWS':bigLabel}</small></div></a>`;
+}
+function stat(n,t,s=''){return `<div class="stat"><div class="n">${n}</div><div class="t">${t}</div>${s?`<div class="s">${s}</div>`:''}</div>`;}
+
+function viewResumo(){
+  const ig=DATA.instagram, fb=DATA.facebook, yt=DATA.youtube;
+  const recent=[
+    ...ig.posts.slice(0,8).map(p=>({...p,src:'INSTAGRAM'})),
+    ...fb.posts.slice(0,8).map(p=>({...p,src:'FACEBOOK'}))
+  ].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+  const ytStat = yt.status==='ok'
+    ? stat(fmt(yt.views_total),'YouTube · views',fmt(yt.videos.length)+' vídeos · '+fmt(yt.likes_total)+' gostos')
+    : stat('—','YouTube','Ligação em preparação');
+  return `
+  <section class="hero"><span class="tag">EVOLUÇÃO</span>
+    <h1>A Motojornal nas redes, em tempo real</h1>
+    <p>Seguidores, visualizações, gostos e comentários de todos os canais, atualizados automaticamente.</p>
+    ${chart()}
+    <button class="cta" onclick="show('instagram')">Ver canais →</button>
+  </section>
+  <div class="grid">
+    ${stat(fmt(ig.followers),'Instagram','@revistamotojornal')}
+    ${stat('~'+fmt(fb.followers_approx),'Facebook','/motojornal')}
+    ${stat(fmt(ig.likes_total_known+fb.likes_total_known),'Gostos conhecidos','Instagram + Facebook recentes')}
+    ${ytStat}
+  </div>
+  <div class="shortcuts">
+    ${[['youtube','YouTube'],['instagram','Instagram'],['facebook','Facebook'],['mais','Evolução']].map(([id,lb])=>
+      `<button class="shortcut" onclick="show('${id==='mais'?'resumo':id}')">${ICONS[id==='mais'?'evolucao':id]}<div class="lb">${lb}</div></button>`).join('')}
+  </div>
+  <div class="section-head"><h2>Últimos conteúdos</h2><span onclick="show('instagram')">Ver todos ›</span></div>
+  ${recent.map(p=>postCard(p,p.src)).join('')}`;
+}
+function viewYouTube(){
+  const yt=DATA.youtube;
+  if(yt.status!=='ok') return `
+    <section class="hero"><span class="tag">YOUTUBE</span>
+      <h1>Todos os vídeos, com views, gostos e comentários</h1>
+      <p>A ligação oficial ao YouTube está em preparação. Assim que estiver ativa, esta página passa a mostrar os totais de todos os vídeos do canal e o ranking dos mais vistos.</p>
+    </section>
+    <div class="section-head"><h2>Vídeos recentes</h2></div>
+    ${yt.videos.map(v=>`<a class="post" href="${esc(v.url)}" target="_blank" rel="noopener">
+      <div><div class="src">YOUTUBE</div><div class="title">${esc(v.title)}</div>
+      <div class="meta">Abrir no YouTube ›</div></div><div class="big">▶</div></a>`).join('')}`;
+  const top=[...yt.videos].sort((a,b)=>(b.views||0)-(a.views||0));
+  return `
+    <section class="hero"><span class="tag">YOUTUBE</span>
+      <h1>${fmt(yt.views_total)} visualizações</h1>
+      <p>${fmt(yt.videos.length)} vídeos · ${fmt(yt.likes_total)} gostos · ${fmt(yt.comments_total)} comentários${yt.channel?' · '+fmt(yt.channel.subscribers)+' subscritores':''}.</p>
+    </section>
+    <div class="section-head"><h2>Mais vistos</h2></div>
+    ${top.slice(0,20).map(v=>postCard(v,'YOUTUBE')).join('')}`;
+}
+function viewInstagram(){
+  const ig=DATA.instagram;
+  const avg=ig.posts.length?Math.round(ig.likes_total_known/ig.posts.length):0;
+  const top=[...ig.posts].sort((a,b)=>b.likes-a.likes)[0];
+  return `
+    <section class="hero"><span class="tag">INSTAGRAM</span>
+      <h1>${fmt(ig.followers)} seguidores</h1>
+      <p>@revistamotojornal · ${fmt(ig.posts.length)} publicações recentes acompanhadas, com ${fmt(ig.likes_total_known)} gostos e ${fmt(ig.comments_total_known)} comentários.</p>
+    </section>
+    <div class="grid">
+      ${stat(fmt(avg),'Gostos por publicação','média das recentes')}
+      ${stat(fmt(top?top.likes:0),'Melhor publicação',top?dFmt(top.date):'')}
+    </div>
+    <div class="section-head"><h2>Publicações recentes</h2></div>
+    ${ig.posts.slice(0,20).map(p=>postCard(p,'INSTAGRAM')).join('')}`;
+}
+function viewFacebook(){
+  const fb=DATA.facebook;
+  const avg=fb.posts.length?Math.round(fb.likes_total_known/fb.posts.length):0;
+  const top=[...fb.posts].sort((a,b)=>b.likes-a.likes)[0];
+  return `
+    <section class="hero"><span class="tag">FACEBOOK</span>
+      <h1>~${fmt(fb.followers_approx)} seguidores</h1>
+      <p>/motojornal · ${fmt(fb.posts.length)} publicações conhecidas desde ${dFmt(fb.known_since)}, com ${fmt(fb.likes_total_known)} reações e ${fmt(fb.comments_total_known)} comentários.</p>
+    </section>
+    <div class="grid">
+      ${stat(fmt(avg),'Reações por publicação','média das conhecidas')}
+      ${stat(fmt(top?top.likes:0),'Melhor publicação',top?dFmt(top.date):'')}
+    </div>
+    <div class="section-head"><h2>Publicações recentes</h2></div>
+    ${fb.posts.slice(0,20).map(p=>postCard(p,'FACEBOOK','REAÇÕES')).join('')}
+    <div class="note"><span class="tag">NOTA</span><br>Sem acesso à gestão da Página, o Facebook mostra as <b>publicações conhecidas</b> e as suas reações. Uma publicação muito recente pode demorar a aparecer.</div>`;
+}
+function viewMais(){
+  const hist=DATA.history||[];
+  const first=hist[0], last=hist[hist.length-1];
+  const growth = first&&last&&hist.length>1
+    ? `<div class="grid">
+        ${stat('+'+fmt((last.ig_followers||0)-(first.ig_followers||0)),'Instagram','seguidores desde '+dFmt(first.at.slice(0,10)))}
+        ${stat('+'+fmt(((last.ig_likes||0)+(last.fb_likes||0))-((first.ig_likes||0)+(first.fb_likes||0))),'Gostos','desde '+dFmt(first.at.slice(0,10)))}
+       </div>`
+    : `<div class="note">A evolução de hoje, 7 e 30 dias começa a contar a partir da primeira recolha. Os gráficos de crescimento aparecem aqui à medida que os dias passam.</div>`;
+  return `
+    <section class="hero"><span class="tag">EVOLUÇÃO</span>
+      <h1>Crescimento ao longo do tempo</h1>
+      <p>Guardamos fotografias dos números em cada atualização para medir hoje, 7 e 30 dias.</p>
+      ${chart()}
+    </section>
+    ${growth}
+    <div class="note"><span class="tag">INSTALAR NO TELEMÓVEL</span>
+      <p style="margin:0"><b>Android:</b> abre o link no Chrome e toca em <b>Instalar</b> ou em ⋮ → <b>Adicionar ao ecrã principal</b>.</p>
+      <p><b>iPhone:</b> abre o link no Safari e toca em <b>Partilhar → Adicionar ao ecrã principal</b>, com <b>Abrir como app web</b> ligado.</p>
+      <p style="margin-bottom:0">Fica com o ícone da Motojornal e abre como uma app, sem barra do navegador.</p>
+    </div>
+    <div class="note"><span class="tag">COMO SÃO RECOLHIDOS OS NÚMEROS</span>
+      <p style="margin:0">Só indicadores <b>públicos</b>: seguidores, visualizações, gostos/reações e comentários. Sem login nas contas da Motojornal.</p>
+      <p style="margin-bottom:0">O <b>alcance</b> e as <b>impressões</b> oficiais só existem dentro das contas de quem gere cada canal, por isso não são mostrados aqui.</p>
+    </div>`;
+}
+function render(){
+  if(!DATA) return;
+  $('#content').innerHTML={resumo:viewResumo,youtube:viewYouTube,instagram:viewInstagram,facebook:viewFacebook,mais:viewMais}[VIEW]();
+}
+function renderSearch(){
+  const q=$('#q').value.trim().toLowerCase();
+  if(!q||!DATA){render();return;}
+  const all=[
+    ...DATA.instagram.posts.map(p=>({...p,src:'INSTAGRAM'})),
+    ...DATA.facebook.posts.map(p=>({...p,src:'FACEBOOK'})),
+    ...DATA.youtube.videos.map(v=>({title:v.title,url:v.url,date:v.date,likes:v.likes,comments:v.comments,views:v.views,src:'YOUTUBE'}))
+  ].filter(p=>(p.title||'').toLowerCase().includes(q));
+  $('#content').innerHTML=`<div class="section-head"><h2>Resultados</h2></div>`+
+    (all.length?all.map(p=>postCard(p,p.src)).join(''):'<div class="note">Sem conteúdos com esse texto.</div>');
+}
+async function load(manual){
+  try{
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    DATA=await r.json();
+    const d=new Date(DATA.updated_at);
+    $('#updated').textContent='Atualizado '+d.toLocaleString('pt-PT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    render();
+  }catch(e){
+    $('#updated').textContent='Sem ligação aos dados';
+    if(!DATA) $('#content').innerHTML='<div class="note">Não foi possível carregar os números. Verifica a ligação e toca em Atualizar.</div>';
+  }
+}
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); installEvent=e;
+  const b=$('#install'); b.style.display='block';
+  b.innerHTML='<b>Instalar a app da Motojornal</b><br><button class="cta" onclick="installEvent.prompt()">Instalar →</button>';
+});
+if(/iPhone|iPad/.test(navigator.userAgent)&&!window.navigator.standalone){
+  const b=$('#install'); b.style.display='block';
+  b.innerHTML='<b>Instalar no iPhone:</b> toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.';
+}
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderChrome(); load();
+setInterval(load,5*60*1000);
+</script>
+</body>
+</html>
