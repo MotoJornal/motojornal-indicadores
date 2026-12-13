@@ -46,12 +46,14 @@ main{padding:18px 16px 8px}
 .cta{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:900;
   font-size:16px;padding:14px 20px;border-radius:12px;margin-top:14px;border:0;cursor:pointer}
 .chart{margin:16px 0 2px}
-.chart .bars{display:flex;align-items:flex-end;gap:10px;height:92px;border-bottom:1px solid #49616D;padding:0 2px}
+.chart .vals{display:flex;gap:7px;margin-bottom:6px}
+.chart .vals span{flex:1;text-align:center;font-size:10px;font-weight:800;color:#fff;white-space:nowrap}
+.chart .bars{display:flex;align-items:flex-end;gap:7px;height:92px;border-bottom:1px solid #49616D;padding:0 2px}
 .chart .bar{flex:1;background:var(--yellow);border-radius:6px 6px 0 0;min-height:4px}
 .chart .bar.dim{background:#49616D}
-.chart .x{display:flex;gap:10px;margin-top:7px}
-.chart .x span{flex:1;text-align:center;font-size:10.5px;color:var(--muted)}
-.chart .cap{font-size:12px;color:var(--muted2);margin-top:9px}
+.chart .x{display:flex;gap:7px;margin-top:7px}
+.chart .x span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.chart .cap{font-size:12px;line-height:1.45;color:var(--muted2);margin-top:9px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px}
 .stat .n{font-size:27px;font-weight:900;letter-spacing:-.4px}
@@ -146,26 +148,63 @@ function renderChrome(){
 function show(v){VIEW=v;$('#q').value='';renderChrome();render();window.scrollTo({top:0,behavior:'smooth'});}
 function toggleSearch(){const b=$('#searchbar');b.style.display=b.style.display==='block'?'none':'block';if(b.style.display==='block')$('#q').focus();}
 
-function weeklyLikes(){
-  const posts=[...DATA.instagram.posts,...DATA.facebook.posts];
-  const weeks=[];
-  const now=new Date(); now.setHours(12,0,0,0);
-  for(let i=5;i>=0;i--){
-    const end=new Date(now); end.setDate(end.getDate()-i*7);
+function compactFmt(n){
+  if(n==null) return '—';
+  if(Math.abs(n)>=1000000) return (n/1000000).toLocaleString('pt-PT',{maximumFractionDigits:1})+' M';
+  if(Math.abs(n)>=10000) return Math.round(n/1000).toLocaleString('pt-PT')+' mil';
+  return fmt(n);
+}
+function signedFmt(n){ return (n>0?'+':'')+fmt(n); }
+function referenceDate(){
+  const d=new Date((DATA.updated_at||new Date().toISOString()).slice(0,10)+'T12:00:00');
+  return isNaN(d)?new Date():d;
+}
+function weeklySeries(posts,metric='likes',weeks=6){
+  const ref=referenceDate(), out=[];
+  for(let i=weeks-1;i>=0;i--){
+    const end=new Date(ref); end.setDate(end.getDate()-i*7);
     const start=new Date(end); start.setDate(start.getDate()-6);
-    const likes=posts.filter(p=>{const d=new Date(p.date+'T12:00:00');return d>=start&&d<=end;})
-                     .reduce((s,p)=>s+(p.likes||0),0);
-    weeks.push({label:dFmt(start.toISOString().slice(0,10)),likes});
+    const value=posts.filter(p=>{
+      if(!p.date) return false;
+      const d=new Date(p.date+'T12:00:00');
+      return d>=start&&d<=end;
+    }).reduce((s,p)=>s+(p[metric]||0),0);
+    out.push({label:dFmt(start.toISOString().slice(0,10)),value});
   }
-  return weeks;
+  return out;
 }
-function chart(){
-  const w=weeklyLikes(), max=Math.max(...w.map(x=>x.likes),1);
-  return `<div class="chart"><div class="bars">${w.map((x,i)=>
-    `<div class="bar ${i<w.length-1?'dim':''}" style="height:${Math.max(4,x.likes/max*100)}%" title="${fmt(x.likes)} gostos"></div>`).join('')}</div>
-    <div class="x">${w.map(x=>`<span>${x.label}</span>`).join('')}</div>
-    <div class="cap">Gostos dos conteúdos publicados por semana (Instagram + Facebook). Semana atual: <b style="color:#fff">${fmt(w[w.length-1].likes)}</b>.</div></div>`;
+function monthlySeries(items,metric='views',months=12){
+  const ref=referenceDate(), out=[];
+  for(let i=months-1;i>=0;i--){
+    const d=new Date(ref.getFullYear(),ref.getMonth()-i,1);
+    const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    const selected=items.filter(p=>p.date&&p.date.startsWith(key));
+    out.push({
+      label:d.toLocaleDateString('pt-PT',{month:'short'}).replace('.',''),
+      value:selected.reduce((s,p)=>s+(p[metric]||0),0),
+      count:selected.length
+    });
+  }
+  return out;
 }
+function barChart(points,caption,unit=''){
+  const max=Math.max(...points.map(x=>x.value),1);
+  return `<div class="chart">
+    <div class="vals">${points.map(x=>`<span>${compactFmt(x.value)}</span>`).join('')}</div>
+    <div class="bars">${points.map((x,i)=>
+      `<div class="bar ${i<points.length-1?'dim':''}" style="height:${Math.max(4,x.value/max*100)}%" title="${fmt(x.value)} ${unit}"></div>`).join('')}</div>
+    <div class="x">${points.map(x=>`<span>${x.label}</span>`).join('')}</div>
+    <div class="cap">${caption}</div>
+  </div>`;
+}
+function generalChart(){
+  const posts=[...DATA.instagram.posts,...DATA.facebook.posts,...DATA.youtube.videos];
+  const points=weeklySeries(posts,'likes',6);
+  return barChart(points,
+    `Gostos e reações dos conteúdos publicados por semana, nos três canais. Semana atual: <b style="color:#fff">${fmt(points[points.length-1].value)}</b>.`,
+    'gostos e reações');
+}
+function chart(){ return generalChart(); }
 function postCard(p,src,bigLabel='GOSTOS'){
   return `<a class="post" href="${esc(p.url)}" target="_blank" rel="noopener">
     <div><div class="src">${src} · ${dFmt(p.date)}</div>
@@ -220,6 +259,9 @@ function viewYouTube(){
     <section class="hero"><span class="tag">YOUTUBE</span>
       <h1>${fmt(yt.views_total)} visualizações</h1>
       <p>${fmt(yt.videos.length)} vídeos · ${fmt(yt.likes_total)} gostos · ${fmt(yt.comments_total)} comentários${yt.channel?' · '+fmt(yt.channel.subscribers)+' subscritores':''}.</p>
+      ${barChart(monthlySeries(yt.videos,'views',12),
+        'Visualizações atuais dos vídeos publicados em cada mês, nos últimos 12 meses. Os vídeos mais antigos tiveram mais tempo para acumular visualizações.',
+        'visualizações')}
     </section>
     <div class="section-head"><h2>Mais vistos</h2></div>
     ${top.slice(0,20).map(v=>postCard(v,'YOUTUBE')).join('')}`;
@@ -232,6 +274,9 @@ function viewInstagram(){
     <section class="hero"><span class="tag">INSTAGRAM</span>
       <h1>${fmt(ig.followers)} seguidores</h1>
       <p>@revistamotojornal · ${fmt(ig.posts.length)} publicações recentes acompanhadas, com ${fmt(ig.likes_total_known)} gostos e ${fmt(ig.comments_total_known)} comentários.</p>
+      ${barChart(weeklySeries(ig.posts,'likes',6),
+        'Gostos das publicações de cada semana, nas últimas 6 semanas.',
+        'gostos')}
     </section>
     <div class="grid">
       ${stat(fmt(avg),'Gostos por publicação','média das recentes')}
@@ -248,6 +293,9 @@ function viewFacebook(){
     <section class="hero"><span class="tag">FACEBOOK</span>
       <h1>~${fmt(fb.followers_approx)} seguidores</h1>
       <p>/motojornal · ${fmt(fb.posts.length)} publicações conhecidas desde ${dFmt(fb.known_since)}, com ${fmt(fb.likes_total_known)} reações e ${fmt(fb.comments_total_known)} comentários.</p>
+      ${barChart(weeklySeries(fb.posts,'likes',5),
+        'Reações das publicações conhecidas de cada semana, nas últimas 5 semanas.',
+        'reações')}
     </section>
     <div class="grid">
       ${stat(fmt(avg),'Reações por publicação','média das conhecidas')}
@@ -260,12 +308,21 @@ function viewFacebook(){
 function viewMais(){
   const hist=DATA.history||[];
   const first=hist[0], last=hist[hist.length-1];
-  const growth = first&&last&&hist.length>1
-    ? `<div class="grid">
-        ${stat('+'+fmt((last.ig_followers||0)-(first.ig_followers||0)),'Instagram','seguidores desde '+dFmt(first.at.slice(0,10)))}
-        ${stat('+'+fmt(((last.ig_likes||0)+(last.fb_likes||0))-((first.ig_likes||0)+(first.fb_likes||0))),'Gostos','desde '+dFmt(first.at.slice(0,10)))}
-       </div>`
-    : `<div class="note">A evolução de hoje, 7 e 30 dias começa a contar a partir da primeira recolha. Os gráficos de crescimento aparecem aqui à medida que os dias passam.</div>`;
+  const growthCards=[];
+  if(first&&last&&hist.length>1){
+    const since='desde '+dFmt(first.at.slice(0,10));
+    if(first.ig_followers!=null&&last.ig_followers!=null)
+      growthCards.push(stat(signedFmt(last.ig_followers-first.ig_followers),'Instagram','seguidores '+since));
+    if(first.ig_likes!=null&&last.ig_likes!=null&&first.fb_likes!=null&&last.fb_likes!=null)
+      growthCards.push(stat(signedFmt((last.ig_likes+last.fb_likes)-(first.ig_likes+first.fb_likes)),'Gostos','Instagram + Facebook '+since));
+    if(first.yt_views!=null&&last.yt_views!=null)
+      growthCards.push(stat(signedFmt(last.yt_views-first.yt_views),'YouTube','visualizações '+since));
+    if(first.yt_subscribers!=null&&last.yt_subscribers!=null)
+      growthCards.push(stat(signedFmt(last.yt_subscribers-first.yt_subscribers),'YouTube','subscritores '+since));
+  }
+  const growth = growthCards.length
+    ? `<div class="grid">${growthCards.join('')}</div>`
+    : `<div class="note">A evolução diária dos totais começa a contar a partir das primeiras recolhas. Os gráficos por semana e por mês já estão em cada canal.</div>`;
   return `
     <section class="hero"><span class="tag">EVOLUÇÃO</span>
       <h1>Crescimento ao longo do tempo</h1>
