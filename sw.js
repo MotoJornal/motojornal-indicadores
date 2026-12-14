@@ -1,6 +1,6 @@
-const CACHE = 'motojornal-redes-v10';
+const CACHE = 'motojornal-redes-v11';
 const STATE_CACHE = 'motojornal-notification-state';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo.svg', 'icons/icon.svg', 'icons/badge.png'];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo.svg', 'icons/icon.svg', 'icons/badge.png', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
