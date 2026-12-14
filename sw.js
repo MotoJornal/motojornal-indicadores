@@ -1,6 +1,6 @@
-const CACHE = 'motojornal-redes-v9';
+const CACHE = 'motojornal-redes-v10';
 const STATE_CACHE = 'motojornal-notification-state';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo.svg', 'icons/icon.svg'];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo.svg', 'icons/icon.svg', 'icons/badge.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -55,7 +55,7 @@ async function checkForDailyUpdate() {
   await self.registration.showNotification('Motojornal - indicadores', {
     body: 'Os números de hoje já foram atualizados.',
     icon: 'icons/icon.svg',
-    badge: 'icons/icon.svg',
+    badge: 'icons/badge.png',
     tag: 'motojornal-daily-update',
     data: { url: './' }
   });

@@ -146,7 +146,7 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
-const APP_VERSION='9';
+const APP_VERSION='10';
 let DATA=null, VIEW='resumo', installEvent=null;
 const SORTS={resumo:'recent',youtube:'popular-desc',instagram:'recent',facebook:'recent'};
 
@@ -532,7 +532,7 @@ async function enableNotifications(){
   await registerPeriodicUpdateCheck(registration);
   await registration.showNotification('Motojornal - indicadores',{
     body:'Notificações ativadas. Avisamos depois da atualização diária.',
-    icon:'icons/icon.svg',badge:'icons/icon.svg',tag:'motojornal-notifications-on',
+    icon:'icons/icon.svg',badge:'icons/badge.png',tag:'motojornal-notifications-on',
     data:{url:'./'}
   });
   if(status) status.textContent=notificationStatus();
@@ -548,7 +548,7 @@ async function maybeNotifyUpdate(){
   const registration=await navigator.serviceWorker.ready;
   await registration.showNotification('Motojornal - indicadores',{
     body:'Os números de hoje já foram atualizados.',
-    icon:'icons/icon.svg',badge:'icons/icon.svg',tag:'motojornal-daily-update',
+    icon:'icons/icon.svg',badge:'icons/badge.png',tag:'motojornal-daily-update',
     data:{url:'./'}
   });
   await setNotifiedUpdate(DATA.updated_at);
