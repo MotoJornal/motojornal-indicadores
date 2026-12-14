@@ -54,6 +54,20 @@ main{padding:18px 16px 8px}
 .chart .x{display:flex;gap:7px;margin-top:7px}
 .chart .x span{flex:1;text-align:center;font-size:10.5px;color:var(--muted);white-space:nowrap}
 .chart .cap{font-size:12px;line-height:1.45;color:var(--muted2);margin-top:9px}
+.pie-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.pie-card h3{font-size:20px;font-weight:900;letter-spacing:-.3px;margin:0 0 14px}
+.pie-wrap{display:flex;align-items:center;gap:18px}
+.pie-svg{flex:0 0 138px;width:138px;height:138px}
+.pie-center{font-size:17px;font-weight:900;fill:#fff}
+.pie-center-label{font-size:9px;font-weight:800;letter-spacing:1px;fill:var(--muted)}
+.pie-legend{flex:1;min-width:0;display:grid;gap:9px}
+.pie-item{display:grid;grid-template-columns:12px 1fr auto;align-items:start;gap:8px;font-size:13px;line-height:1.3}
+.pie-dot{width:12px;height:12px;border-radius:4px;margin-top:2px}
+.pie-name{color:#DCE6EB;overflow-wrap:anywhere}
+.pie-value{font-weight:900;color:#fff;white-space:nowrap;text-align:right}
+.pie-value small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.pie-cap{font-size:12px;line-height:1.45;color:var(--muted2);margin-top:13px}
+@media (max-width:380px){.pie-wrap{align-items:flex-start}.pie-svg{flex-basis:118px;width:118px;height:118px}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px}
 .stat .n{font-size:27px;font-weight:900;letter-spacing:-.4px}
@@ -123,7 +137,7 @@ footer{padding:22px 16px 6px;font-size:12px;color:var(--muted);line-height:1.5;t
   <div id="install" class="note"></div>
   <div id="content"></div>
 </main>
-<footer>Indicadores públicos recolhidos automaticamente.<br>O alcance e as impressões oficiais só estão nas contas de quem gere cada canal.</footer>
+<footer>Indicadores públicos recolhidos automaticamente.<br>O alcance e as impressões oficiais só estão nas contas de quem gere cada canal.<br><span id="app-version"></span></footer>
 
 <nav id="bottomnav"></nav>
 
@@ -132,6 +146,7 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
+const APP_VERSION='8';
 let DATA=null, VIEW='resumo', installEvent=null;
 const SORTS={resumo:'recent',youtube:'popular-desc',instagram:'recent',facebook:'recent'};
 
@@ -211,10 +226,81 @@ function generalChart(){
     'gostos e reações');
 }
 function chart(){ return generalChart(); }
+function cleanTitle(title){
+  return (title||'Publicação')
+    .replace(/@\[[^\]]*:([^\]]+)\]/g,'$1')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function shortLabel(title,max=38){
+  const clean=cleanTitle(title);
+  return clean.length>max?clean.slice(0,max-1).trim()+'…':clean;
+}
+function pieChart(title,slices,caption,centerLabel='TOTAL'){
+  const colors=['#FFED00','#FFFFFF','#7FB3C2','#49616D','#D8C900','#223842'];
+  const data=slices.filter(s=>s.value>0);
+  const total=data.reduce((sum,s)=>sum+s.value,0);
+  if(!total) return '';
+  const radius=54, circumference=2*Math.PI*radius;
+  let offset=0;
+  const circles=data.map((slice,i)=>{
+    const length=slice.value/total*circumference;
+    const circle=`<circle cx="70" cy="70" r="${radius}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="28" stroke-dasharray="${Math.max(0,length-1.5)} ${circumference-length+1.5}" stroke-dashoffset="${-offset}" transform="rotate(-90 70 70)"><title>${esc(slice.label)}: ${fmt(slice.value)}</title></circle>`;
+    offset+=length;
+    return circle;
+  }).join('');
+  const legend=data.map((slice,i)=>{
+    const percent=(slice.value/total*100).toLocaleString('pt-PT',{minimumFractionDigits:1,maximumFractionDigits:1});
+    return `<div class="pie-item">
+      <span class="pie-dot" style="background:${colors[i%colors.length]}"></span>
+      <span class="pie-name">${esc(slice.label)}</span>
+      <span class="pie-value">${percent}%<small>${slice.display||fmt(slice.value)}</small></span>
+    </div>`;
+  }).join('');
+  return `<section class="pie-card">
+    <h3>${title}</h3>
+    <div class="pie-wrap">
+      <svg class="pie-svg" viewBox="0 0 140 140" role="img" aria-label="${esc(title)}">
+        <circle cx="70" cy="70" r="${radius}" fill="none" stroke="#223842" stroke-width="28"></circle>
+        ${circles}
+        <text class="pie-center" x="70" y="68" text-anchor="middle">${compactFmt(total)}</text>
+        <text class="pie-center-label" x="70" y="84" text-anchor="middle">${centerLabel}</text>
+      </svg>
+      <div class="pie-legend">${legend}</div>
+    </div>
+    <div class="pie-cap">${caption}</div>
+  </section>`;
+}
+function topSlices(items,metric,count,otherLabel){
+  const sorted=[...items].sort((a,b)=>(b[metric]||0)-(a[metric]||0));
+  const top=sorted.slice(0,count).map(item=>({
+    label:shortLabel(item.title),
+    value:item[metric]||0
+  }));
+  const other=sorted.slice(count).reduce((sum,item)=>sum+(item[metric]||0),0);
+  if(other>0) top.push({label:otherLabel,value:other});
+  return top;
+}
+function audiencePie(){
+  const ig=DATA.instagram, fb=DATA.facebook, yt=DATA.youtube;
+  return pieChart('Audiência por canal',[
+    {label:'Facebook',value:fb.followers_approx,display:'~'+fmt(fb.followers_approx)},
+    {label:'Instagram',value:ig.followers},
+    {label:'YouTube',value:yt.channel?yt.channel.subscribers:0}
+  ],'Seguidores e subscritores de cada canal. O valor do Facebook é aproximado.','AUDIÊNCIA');
+}
+function interactionsPie(){
+  const ig=DATA.instagram, fb=DATA.facebook, yt=DATA.youtube;
+  return pieChart('Gostos e reações por canal',[
+    {label:'YouTube',value:yt.likes_total||0},
+    {label:'Instagram',value:ig.likes_total_known},
+    {label:'Facebook',value:fb.likes_total_known}
+  ],'YouTube: todos os vídeos. Instagram e Facebook: publicações recentes/conhecidas recolhidas.','GOSTOS');
+}
 function postCard(p,src,bigLabel='GOSTOS'){
   return `<a class="post" href="${esc(p.url)}" target="_blank" rel="noopener">
     <div><div class="src">${src} · ${dFmt(p.date)}</div>
-    <div class="title">${esc(p.title||'Publicação')}</div>
+    <div class="title">${esc(cleanTitle(p.title))}</div>
     <div class="meta">${fmt(p.likes)} gostos · ${fmt(p.comments)} comentários${p.views!=null?' · '+fmt(p.views)+' visualizações':''}</div></div>
     <div class="big">${fmt(p.views!=null?p.views:p.likes)}<small>${p.views!=null?'VIEWS':bigLabel}</small></div></a>`;
 }
@@ -269,6 +355,7 @@ function viewResumo(){
     ${[['youtube','YouTube'],['instagram','Instagram'],['facebook','Facebook'],['mais','Evolução']].map(([id,lb])=>
       `<button class="shortcut" onclick="show('${id==='mais'?'resumo':id}')">${ICONS[id==='mais'?'evolucao':id]}<div class="lb">${lb}</div></button>`).join('')}
   </div>
+  ${audiencePie()}
   <div class="section-head"><h2>Conteúdos</h2></div>
   ${sortControls('resumo')}
   <div class="sort-note">No YouTube ordenamos por visualizações; no Instagram e Facebook, por gostos/reações.</div>
@@ -294,6 +381,10 @@ function viewYouTube(){
         'Visualizações atuais dos vídeos publicados em cada mês, nos últimos 12 meses. Os vídeos mais antigos tiveram mais tempo para acumular visualizações.',
         'visualizações')}
     </section>
+    ${pieChart('Visualizações por vídeo',
+      topSlices(yt.videos,'views',5,'Outros vídeos'),
+      'Os cinco vídeos mais vistos e o conjunto dos restantes.',
+      'VIEWS')}
     <div class="section-head"><h2>Vídeos</h2></div>
     ${sortControls('youtube')}
     ${videos.slice(0,20).map(v=>postCard(v,'YOUTUBE')).join('')}`;
@@ -314,6 +405,10 @@ function viewInstagram(){
       ${stat(fmt(avg),'Gostos por publicação','média das recentes')}
       ${stat(fmt(top?top.likes:0),'Melhor publicação',top?dFmt(top.date):'')}
     </div>
+    ${pieChart('Gostos por formato',[
+      {label:'Vídeos',value:ig.posts.filter(p=>p.type==='video').reduce((s,p)=>s+(p.likes||0),0)},
+      {label:'Imagens',value:ig.posts.filter(p=>p.type!=='video').reduce((s,p)=>s+(p.likes||0),0)}
+    ],'Distribuição dos gostos das publicações recentes entre vídeos e imagens.','GOSTOS')}
     <div class="section-head"><h2>Publicações</h2></div>
     ${sortControls('instagram','Mais gostos','Menos gostos')}
     ${sortedItems(ig.posts,'instagram').slice(0,20).map(p=>postCard(p,'INSTAGRAM')).join('')}`;
@@ -334,6 +429,10 @@ function viewFacebook(){
       ${stat(fmt(avg),'Reações por publicação','média das conhecidas')}
       ${stat(fmt(top?top.likes:0),'Melhor publicação',top?dFmt(top.date):'')}
     </div>
+    ${pieChart('Reações por publicação',
+      topSlices(fb.posts,'likes',5,'Outras publicações'),
+      'As cinco publicações conhecidas com mais reações e o conjunto das restantes.',
+      'REAÇÕES')}
     <div class="section-head"><h2>Publicações</h2></div>
     ${sortControls('facebook','Mais reações','Menos reações')}
     ${sortedItems(fb.posts,'facebook').slice(0,20).map(p=>postCard(p,'FACEBOOK','REAÇÕES')).join('')}
@@ -364,6 +463,7 @@ function viewMais(){
       ${chart()}
     </section>
     ${growth}
+    ${interactionsPie()}
     <div class="note"><span class="tag">NOTIFICAÇÕES</span>
       <p style="margin:0" id="notif-status">${notificationStatus()}</p>
       <button class="cta" onclick="enableNotifications()">Ativar notificações →</button>
@@ -459,6 +559,12 @@ async function forceAppUpdate(){
       const registration=await navigator.serviceWorker.getRegistration();
       if(registration) await registration.update();
     }
+    if('caches' in window){
+      const keys=await caches.keys();
+      await Promise.all(keys
+        .filter(key=>key!=='motojornal-notification-state')
+        .map(key=>caches.delete(key)));
+    }
   }catch(e){}
   window.location.reload();
 }
@@ -491,7 +597,7 @@ if('serviceWorker' in navigator){
     refreshing=true;
     window.location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=7')
+  navigator.serviceWorker.register('sw.js?v=8')
     .then(async registration=>{
       await registration.update().catch(()=>{});
       if('Notification' in window&&Notification.permission==='granted')
@@ -499,6 +605,7 @@ if('serviceWorker' in navigator){
     })
     .catch(()=>{});
 }
+$('#app-version').textContent='Versão '+APP_VERSION;
 renderChrome(); load();
 setInterval(load,5*60*1000);
 </script>

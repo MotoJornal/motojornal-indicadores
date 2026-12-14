@@ -1,4 +1,4 @@
-const CACHE = 'motojornal-redes-v7';
+const CACHE = 'motojornal-redes-v8';
 const STATE_CACHE = 'motojornal-notification-state';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo.svg', 'icons/icon.svg'];
 
