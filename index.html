@@ -133,7 +133,6 @@ footer{padding:22px 16px 6px;font-size:12px;color:var(--muted);line-height:1.5;t
     <div class="updated"><span id="updated">A carregar…</span> · <button onclick="forceAppUpdate()">Atualizar</button></div>
   </div>
   <div id="searchbar"><input id="q" type="search" placeholder="Pesquisar conteúdos…" oninput="renderSearch()"></div>
-  <div class="chips" id="chips"></div>
   <div id="install" class="note"></div>
   <div id="content"></div>
 </main>
@@ -146,7 +145,7 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
-const APP_VERSION='13';
+const APP_VERSION='14';
 let DATA=null, VIEW='resumo', installEvent=null;
 const UMAMI_WEBSITE_ID='d874e0ec-d3d8-448d-98b0-fac09a630c5e';
 const analyticsQueue=[];
@@ -210,8 +209,6 @@ const ICONS={
 const TABS=[['resumo','Resumo'],['youtube','YouTube'],['instagram','Instagram'],['facebook','Facebook'],['mais','Mais']];
 
 function renderChrome(){
-  $('#chips').innerHTML=TABS.slice(0,4).map(([id,lb])=>
-    `<button class="chip ${VIEW===id?'active':''}" onclick="show('${id}')">${lb}</button>`).join('');
   $('#bottomnav').innerHTML=TABS.map(([id,lb])=>
     `<button class="${VIEW===id?'active':''}" onclick="show('${id}')"><span class="pill">${ICONS[id]}</span><div class="lb">${lb}</div></button>`).join('');
 }
@@ -650,7 +647,7 @@ if('serviceWorker' in navigator){
     refreshing=true;
     window.location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=13')
+  navigator.serviceWorker.register('sw.js?v=14')
     .then(async registration=>{
       await registration.update().catch(()=>{});
       if('Notification' in window&&Notification.permission==='granted')
