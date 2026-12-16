@@ -146,8 +146,57 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
-const APP_VERSION='11';
+const APP_VERSION='12';
 let DATA=null, VIEW='resumo', installEvent=null;
+const UMAMI_WEBSITE_ID='8653ecc2-10bd-4f14-a918-2b158d3a70a0';
+const analyticsQueue=[];
+let analyticsStarted=Date.now(),analyticsVisibleSince=document.hidden?null:Date.now(),analyticsActiveMs=0,searchTracked=false;
+function trackEvent(name,data={}){
+  if(!UMAMI_WEBSITE_ID) return;
+  if(window.umami&&window.umami.track){window.umami.track(name,data);return;}
+  analyticsQueue.push([name,data]);
+}
+function flushAnalytics(){
+  if(!(window.umami&&window.umami.track)) return;
+  while(analyticsQueue.length){const [name,data]=analyticsQueue.shift();window.umami.track(name,data);}
+}
+function initAnalytics(){
+  if(!UMAMI_WEBSITE_ID) return;
+  const script=document.createElement('script');
+  script.defer=true;script.src='https://cloud.umami.is/script.js';
+  script.dataset.websiteId=UMAMI_WEBSITE_ID;
+  script.onload=flushAnalytics;
+  document.head.appendChild(script);
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+  trackEvent('app_open',{mode:standalone?'installed':'browser',version:APP_VERSION});
+  trackEvent('tab_view',{tab:VIEW});
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('a[href]');
+    if(!link) return;
+    try{
+      const url=new URL(link.href);
+      if(url.origin===location.origin) return;
+      const channel=url.hostname.includes('youtube')?'youtube':url.hostname.includes('instagram')?'instagram':url.hostname.includes('facebook')?'facebook':'external';
+      trackEvent('external_link_click',{channel,tab:VIEW});
+    }catch(err){}
+  });
+  document.addEventListener('visibilitychange',()=>{
+    const now=Date.now();
+    if(document.hidden){
+      if(analyticsVisibleSince) analyticsActiveMs+=now-analyticsVisibleSince;
+      analyticsVisibleSince=null;
+      trackEvent('session_duration',{seconds:Math.round(analyticsActiveMs/1000),tab:VIEW});
+    }else{
+      analyticsVisibleSince=now;
+    }
+  });
+  window.addEventListener('pagehide',()=>{
+    const now=Date.now();
+    if(analyticsVisibleSince) analyticsActiveMs+=now-analyticsVisibleSince;
+    trackEvent('session_duration',{seconds:Math.round(analyticsActiveMs/1000),tab:VIEW});
+  });
+}
+
 const SORTS={resumo:'recent',youtube:'popular-desc',instagram:'recent',facebook:'recent'};
 
 const ICONS={
@@ -166,8 +215,8 @@ function renderChrome(){
   $('#bottomnav').innerHTML=TABS.map(([id,lb])=>
     `<button class="${VIEW===id?'active':''}" onclick="show('${id}')"><span class="pill">${ICONS[id]}</span><div class="lb">${lb}</div></button>`).join('');
 }
-function show(v){VIEW=v;$('#q').value='';renderChrome();render();window.scrollTo({top:0,behavior:'smooth'});}
-function toggleSearch(){const b=$('#searchbar');b.style.display=b.style.display==='block'?'none':'block';if(b.style.display==='block')$('#q').focus();}
+function show(v){const changed=VIEW!==v;VIEW=v;$('#q').value='';renderChrome();render();window.scrollTo({top:0,behavior:'smooth'});if(changed)trackEvent('tab_view',{tab:v});}
+function toggleSearch(){const b=$('#searchbar');b.style.display=b.style.display==='block'?'none':'block';if(b.style.display==='block'){$('#q').focus();trackEvent('search_open',{tab:VIEW});}}
 
 function compactFmt(n){
   if(n==null) return '—';
@@ -316,7 +365,7 @@ function sortedItems(items,view){
     return popularity(b)-popularity(a)||dateB.localeCompare(dateA);
   });
 }
-function setSort(view,sort){ SORTS[view]=sort; render(); }
+function setSort(view,sort){ SORTS[view]=sort; render(); trackEvent('sort_change',{tab:view,sort}); }
 function sortControls(view,popularLabel='Mais vistos',unpopularLabel='Menos vistos'){
   const options=[
     ['popular-desc',popularLabel],
@@ -475,7 +524,7 @@ function viewMais(){
     </div>
     <div class="note"><span class="tag">COMO SÃO RECOLHIDOS OS NÚMEROS</span>
       <p style="margin:0">Só indicadores <b>públicos</b>: seguidores, visualizações, gostos/reações e comentários. Sem login nas contas da Motojornal.</p>
-      <p style="margin-bottom:0">O <b>alcance</b> e as <b>impressões</b> oficiais só existem dentro das contas de quem gere cada canal, por isso não são mostrados aqui.</p>
+      <p>O <b>alcance</b> e as <b>impressões</b> oficiais só existem dentro das contas de quem gere cada canal, por isso não são mostrados aqui.</p><p style="margin-bottom:0">A utilização desta app é medida de forma agregada e sem cookies, para sabermos aberturas, separadores e cliques. Não identificamos pessoas.</p>
     </div>`;
 }
 function render(){
@@ -484,6 +533,7 @@ function render(){
 }
 function renderSearch(){
   const q=$('#q').value.trim().toLowerCase();
+  if(q&&!searchTracked){searchTracked=true;trackEvent('search_used',{tab:VIEW});}
   if(!q||!DATA){render();return;}
   const all=[
     ...DATA.instagram.posts.map(p=>({...p,src:'INSTAGRAM'})),
@@ -517,12 +567,14 @@ async function registerPeriodicUpdateCheck(registration){
   }catch(e){ return false; }
 }
 async function enableNotifications(){
+  trackEvent('notifications_click',{tab:VIEW});
   const status=$('#notif-status');
   if(!('Notification' in window)||!('serviceWorker' in navigator)){
     if(status) status.textContent='Este navegador não suporta notificações da app.';
     return;
   }
   const permission=await Notification.requestPermission();
+  trackEvent('notifications_result',{result:permission});
   if(permission!=='granted'){
     if(status) status.textContent=notificationStatus();
     return;
@@ -554,6 +606,7 @@ async function maybeNotifyUpdate(){
   await setNotifiedUpdate(DATA.updated_at);
 }
 async function forceAppUpdate(){
+  trackEvent('refresh_click',{tab:VIEW});
   try{
     if('serviceWorker' in navigator){
       const registration=await navigator.serviceWorker.getRegistration();
@@ -597,7 +650,7 @@ if('serviceWorker' in navigator){
     refreshing=true;
     window.location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=9')
+  navigator.serviceWorker.register('sw.js?v=12')
     .then(async registration=>{
       await registration.update().catch(()=>{});
       if('Notification' in window&&Notification.permission==='granted')
@@ -606,7 +659,7 @@ if('serviceWorker' in navigator){
     .catch(()=>{});
 }
 $('#app-version').textContent='Versão '+APP_VERSION;
-renderChrome(); load();
+initAnalytics(); renderChrome(); load();
 setInterval(load,5*60*1000);
 </script>
 </body>
