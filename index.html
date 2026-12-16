@@ -133,7 +133,6 @@ footer{padding:22px 16px 6px;font-size:12px;color:var(--muted);line-height:1.5;t
     <div class="updated"><span id="updated">A carregar…</span> · <button onclick="forceAppUpdate()">Atualizar</button></div>
   </div>
   <div id="searchbar"><input id="q" type="search" placeholder="Pesquisar conteúdos…" oninput="renderSearch()"></div>
-  <div id="install" class="note"></div>
   <div id="content"></div>
 </main>
 <footer>Indicadores públicos recolhidos automaticamente.<br>O alcance e as impressões oficiais só estão nas contas de quem gere cada canal.<br><span id="app-version"></span></footer>
@@ -145,7 +144,7 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
-const APP_VERSION='14';
+const APP_VERSION='15';
 let DATA=null, VIEW='resumo', installEvent=null;
 const UMAMI_WEBSITE_ID='d874e0ec-d3d8-448d-98b0-fac09a630c5e';
 const analyticsQueue=[];
@@ -631,15 +630,6 @@ async function load(manual){
     if(!DATA) $('#content').innerHTML='<div class="note">Não foi possível carregar os números. Verifica a ligação e toca em Atualizar.</div>';
   }
 }
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault(); installEvent=e;
-  const b=$('#install'); b.style.display='block';
-  b.innerHTML='<b>Instalar a app da Motojornal</b><br><button class="cta" onclick="installEvent.prompt()">Instalar →</button>';
-});
-if(/iPhone|iPad/.test(navigator.userAgent)&&!window.navigator.standalone){
-  const b=$('#install'); b.style.display='block';
-  b.innerHTML='<b>Instalar no iPhone:</b> toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.';
-}
 if('serviceWorker' in navigator){
   let refreshing=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
@@ -647,7 +637,7 @@ if('serviceWorker' in navigator){
     refreshing=true;
     window.location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=14')
+  navigator.serviceWorker.register('sw.js?v=15')
     .then(async registration=>{
       await registration.update().catch(()=>{});
       if('Notification' in window&&Notification.permission==='granted')
