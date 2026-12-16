@@ -146,9 +146,9 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
-const APP_VERSION='12';
+const APP_VERSION='13';
 let DATA=null, VIEW='resumo', installEvent=null;
-const UMAMI_WEBSITE_ID='8653ecc2-10bd-4f14-a918-2b158d3a70a0';
+const UMAMI_WEBSITE_ID='d874e0ec-d3d8-448d-98b0-fac09a630c5e';
 const analyticsQueue=[];
 let analyticsStarted=Date.now(),analyticsVisibleSince=document.hidden?null:Date.now(),analyticsActiveMs=0,searchTracked=false;
 function trackEvent(name,data={}){
@@ -650,7 +650,7 @@ if('serviceWorker' in navigator){
     refreshing=true;
     window.location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=12')
+  navigator.serviceWorker.register('sw.js?v=13')
     .then(async registration=>{
       await registration.update().catch(()=>{});
       if('Notification' in window&&Notification.permission==='granted')
