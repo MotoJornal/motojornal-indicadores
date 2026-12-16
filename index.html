@@ -100,8 +100,7 @@ main{padding:18px 16px 8px}
 .view{display:none}
 .view.active{display:block}
 .thumb{flex:0 0 92px;width:92px;height:68px;object-fit:cover;border-radius:14px;background:#243b44}.pull{position:fixed;top:8px;left:50%;transform:translate(-50%,-60px);z-index:50;background:var(--yellow);color:var(--ink);font-weight:800;border-radius:999px;padding:9px 14px;transition:transform .2s}.pull.show{transform:translate(-50%,0)}
-html,body{overscroll-behavior-y:none}.so-heart{position:relative;display:inline-grid;place-items:center;width:42px;height:38px;color:#e11d48;font-size:38px;line-height:1}.so-heart b{position:absolute;color:#fff;font-size:11px;transform:translateY(-2px)}
-nav{position:fixed;left:0;right:0;margin:0 auto;transform:translateZ(0);bottom:0;will-change:transform;backface-visibility:hidden;width:100%;max-width:560px;
+html,body{overscroll-behavior-y:auto}nav{position:fixed;left:0;right:0;margin:0 auto;transform:translateZ(0);bottom:0;will-change:transform;backface-visibility:hidden;width:100%;max-width:560px;
   background:var(--card);border-top:1px solid #263F4A;display:grid;
   grid-template-columns:repeat(5,1fr);text-align:center;padding:10px 4px calc(13px + env(safe-area-inset-bottom));z-index:20}
 nav button{min-width:0;background:none;border:0;color:#fff;cursor:pointer;padding:0;font-family:inherit}
@@ -123,7 +122,7 @@ footer{padding:22px 16px 6px;font-size:12px;color:var(--muted);line-height:1.5;t
   <button class="icon-btn" aria-label="Mais opções" onclick="show('mais')">
     <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
-  <div style="display:flex;align-items:center;gap:6px"><img src="logo.svg" alt="moto Jornal"><span class="so-heart" aria-label="Sô">♥<b>Sô</b></span></div>
+  <img src="logo.svg" alt="moto Jornal">
   <button class="icon-btn" aria-label="Pesquisar conteúdos" onclick="toggleSearch()">
     <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
   </button>
@@ -146,7 +145,7 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
-const APP_VERSION='18';
+const APP_VERSION='19';
 let DATA=null, VIEW='resumo', installEvent=null;
 const UMAMI_WEBSITE_ID='d874e0ec-d3d8-448d-98b0-fac09a630c5e';
 const analyticsQueue=[];
@@ -647,7 +646,7 @@ if('serviceWorker' in navigator){
     refreshing=true;
     window.location.reload();
   });
-  navigator.serviceWorker.register('sw.js?v=18')
+  navigator.serviceWorker.register('sw.js?v=19')
     .then(async registration=>{
       await registration.update().catch(()=>{});
       if('Notification' in window&&Notification.permission==='granted')
