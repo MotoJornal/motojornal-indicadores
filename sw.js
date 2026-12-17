@@ -1,4 +1,4 @@
-const CACHE = 'motojornal-indicadores-v19';
+const CACHE = 'motojornal-indicadores-v20';
 const STATE_CACHE = 'motojornal-notification-state';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo.svg', 'icons/icon.svg', 'icons/badge.png', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
