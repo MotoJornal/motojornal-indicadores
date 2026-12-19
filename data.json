@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-18T13:33:43+00:00",
+ "updated_at": "2026-12-19T13:34:04+00:00",
  "instagram": {
-  "followers": 15578,
+  "followers": 15587,
   "posts": [
    {
     "title": "Diga adeus às multas em papel e as prescrições vão acabar graças ao SIGIR",
     "date": "2026-12-16",
-    "likes": 194,
+    "likes": 203,
     "comments": 4,
     "url": "https://www.instagram.com/p/DhBSkIytbzG/",
     "type": "image"
@@ -22,7 +22,7 @@
    {
     "title": "Mais uma vez acompanhados por Paulo Anjos, responsável da marca em Portugal, ficámos a con",
     "date": "2026-12-07",
-    "likes": 78,
+    "likes": 80,
     "comments": 0,
     "url": "https://www.instagram.com/reel/DgqV2UKow85/",
     "type": "video"
@@ -324,7 +324,7 @@
     "type": "image"
    }
   ],
-  "likes_total_known": 2729,
+  "likes_total_known": 2740,
   "comments_total_known": 45
  },
  "facebook": {
@@ -532,8 +532,8 @@
   "channel": {
    "id": "UCNkrnm30-aE_0Sq9WuN7Xvw",
    "title": "Motojornal",
-   "subscribers": 10300,
-   "views": 1314935,
+   "subscribers": 10400,
+   "views": 1316396,
    "video_count": 303
   },
   "videos": [
@@ -542,8 +542,8 @@
     "title": "SportCast #26 | Miguel Oliveira e testes SBK em Valência",
     "url": "https://www.youtube.com/watch?v=EGe74WPuNy8",
     "date": "2026-12-14",
-    "views": 3952,
-    "likes": 86,
+    "views": 4282,
+    "likes": 91,
     "comments": 3
    },
    {
@@ -551,7 +551,7 @@
     "title": "MotoCast #26 | Motos, motociclistas e tecnologias",
     "url": "https://www.youtube.com/watch?v=o6Kyzz231vo",
     "date": "2026-12-10",
-    "views": 1663,
+    "views": 1810,
     "likes": 32,
     "comments": 4
    },
@@ -560,8 +560,8 @@
     "title": "SportCast #25 | MotoGP: O Início da Era 850 cc",
     "url": "https://www.youtube.com/watch?v=K0Ytr4T_K5s",
     "date": "2026-12-07",
-    "views": 5126,
-    "likes": 71,
+    "views": 5344,
+    "likes": 72,
     "comments": 2
    },
    {
@@ -569,7 +569,7 @@
     "title": "Vídeo | Review Honda ADV125: A Aventura Começa Aqui",
     "url": "https://www.youtube.com/watch?v=eHkj5RJ21b4",
     "date": "2026-12-04",
-    "views": 2047,
+    "views": 2128,
     "likes": 13,
     "comments": 1
    },
@@ -578,7 +578,7 @@
     "title": "MotoCast #25 | Adeus às Inspeções!",
     "url": "https://www.youtube.com/watch?v=JLaSRzwnx7U",
     "date": "2026-12-03",
-    "views": 2434,
+    "views": 2489,
     "likes": 72,
     "comments": 16
    },
@@ -587,7 +587,7 @@
     "title": "SportCast #24 | MotoGP: A Despedida do GOAT",
     "url": "https://www.youtube.com/watch?v=4KDVZWZjSRY",
     "date": "2026-11-30",
-    "views": 3646,
+    "views": 3651,
     "likes": 104,
     "comments": 10
    },
@@ -605,7 +605,7 @@
     "title": "SportCast #23 | MotoGP: Marc Márquez The GOAT!",
     "url": "https://www.youtube.com/watch?v=3HR4XaEld20",
     "date": "2026-11-23",
-    "views": 4222,
+    "views": 4224,
     "likes": 125,
     "comments": 25
    },
@@ -614,7 +614,7 @@
     "title": "MotoCast #23 | Mitos de motos desmistificados!",
     "url": "https://www.youtube.com/watch?v=MQWnJeGHwN8",
     "date": "2026-11-19",
-    "views": 1738,
+    "views": 1741,
     "likes": 39,
     "comments": 8
    },
@@ -641,7 +641,7 @@
     "title": "Review | QJ Motor SRK 800: Polivalente na Estrada, Divertida em Pista",
     "url": "https://www.youtube.com/watch?v=8M2n3OcUHEU",
     "date": "2026-11-11",
-    "views": 1716,
+    "views": 1718,
     "likes": 26,
     "comments": 1
    },
@@ -650,7 +650,7 @@
     "title": "Review | Honda CB1000 Hornet SP colocada à prova no Master Test Naked",
     "url": "https://www.youtube.com/watch?v=kt8YO1qrmRg",
     "date": "2026-11-10",
-    "views": 3441,
+    "views": 3592,
     "likes": 27,
     "comments": 1
    },
@@ -677,7 +677,7 @@
     "title": "Vídeo | Review Suzuki GSX-R1000R: Adrenalina à prova de bala",
     "url": "https://www.youtube.com/watch?v=kF7abk5TXeI",
     "date": "2026-11-04",
-    "views": 1856,
+    "views": 1859,
     "likes": 37,
     "comments": 1
    },
@@ -686,7 +686,7 @@
     "title": "SportCast #20 | MotoGP: Márquez com mão no título e caos no Qatar",
     "url": "https://www.youtube.com/watch?v=q89ZPZpquEI",
     "date": "2026-11-02",
-    "views": 2461,
+    "views": 2463,
     "likes": 62,
     "comments": 12
    },
@@ -704,7 +704,7 @@
     "title": "Review TVS RTX 300: Indo aventureira",
     "url": "https://www.youtube.com/watch?v=aKMT6TqmzCY",
     "date": "2026-10-28",
-    "views": 1294,
+    "views": 1295,
     "likes": 15,
     "comments": 2
    },
@@ -713,7 +713,7 @@
     "title": "SportCast #19 | MotoGP: despedida inglória de Phillip Island",
     "url": "https://www.youtube.com/watch?v=BhTcZZWQDvc",
     "date": "2026-10-26",
-    "views": 1862,
+    "views": 1863,
     "likes": 41,
     "comments": 3
    },
@@ -722,7 +722,7 @@
     "title": "MotoCast #19 | O podcast de motos mais irritante de sempre!",
     "url": "https://www.youtube.com/watch?v=EjrSvO-e2rQ",
     "date": "2026-10-22",
-    "views": 1758,
+    "views": 1761,
     "likes": 48,
     "comments": 8
    },
@@ -740,8 +740,8 @@
     "title": "Review | QJMotor SRT 450 RX: Que mais podemos pedir?",
     "url": "https://www.youtube.com/watch?v=tQTj6-XAw9g",
     "date": "2026-10-14",
-    "views": 4336,
-    "likes": 55,
+    "views": 4344,
+    "likes": 56,
     "comments": 5
    },
    {
@@ -749,7 +749,7 @@
     "title": "SportCast #17 | SBK Estoril: Miguel Oliveira em crescendo. MotoGP: Aprilia faz história",
     "url": "https://www.youtube.com/watch?v=7BXJPE3f_VI",
     "date": "2026-10-12",
-    "views": 2223,
+    "views": 2226,
     "likes": 61,
     "comments": 10
    },
@@ -758,7 +758,7 @@
     "title": "MotoCast #18 | Revista Motojornal 1599: Todos os destaques",
     "url": "https://www.youtube.com/watch?v=xcR0I5ahSJs",
     "date": "2026-10-08",
-    "views": 1005,
+    "views": 1006,
     "likes": 12,
     "comments": 2
    },
@@ -785,7 +785,7 @@
     "title": "MotoCast #17 | Dicas para Principiantes",
     "url": "https://www.youtube.com/watch?v=F4wLPtAljVc",
     "date": "2026-10-01",
-    "views": 1572,
+    "views": 1574,
     "likes": 38,
     "comments": 6
    },
@@ -830,7 +830,7 @@
     "title": "Review Kove 625X Pro: complementar a gama",
     "url": "https://www.youtube.com/watch?v=VynS5e7JjYY",
     "date": "2026-09-19",
-    "views": 6870,
+    "views": 6876,
     "likes": 56,
     "comments": 3
    },
@@ -866,7 +866,7 @@
     "title": "Review Benelli TRK 902 Stradale e Xplorer: a aventura pode ser sua… por menos de 9.000€!",
     "url": "https://www.youtube.com/watch?v=M3WX5kF9DFg",
     "date": "2026-09-02",
-    "views": 7844,
+    "views": 7847,
     "likes": 76,
     "comments": 2
    },
@@ -893,7 +893,7 @@
     "title": "Review SYM Cruisym 400: Mobilidade de nova geração",
     "url": "https://www.youtube.com/watch?v=plulNXf1FE0",
     "date": "2026-08-05",
-    "views": 6564,
+    "views": 6565,
     "likes": 19,
     "comments": 2
    },
@@ -902,7 +902,7 @@
     "title": "Review SYM TTLBT: Será esta a melhor scooter touring de 2026?",
     "url": "https://www.youtube.com/watch?v=rG2C3V3DoXE",
     "date": "2026-07-31",
-    "views": 8797,
+    "views": 8798,
     "likes": 55,
     "comments": 2
    },
@@ -920,7 +920,7 @@
     "title": "Review Honda CB750 Hornet E-Clutch: melhor do que com quickshift?",
     "url": "https://www.youtube.com/watch?v=UYpC6e3MIb0",
     "date": "2026-07-20",
-    "views": 6952,
+    "views": 6954,
     "likes": 44,
     "comments": 1
    },
@@ -929,7 +929,7 @@
     "title": "Review 2026 CFMoto 1000MT-X: Grande nas especificações. Pequena no preço. Mas vale a pena?",
     "url": "https://www.youtube.com/watch?v=Wm287TNBIeI",
     "date": "2026-07-16",
-    "views": 5931,
+    "views": 5936,
     "likes": 77,
     "comments": 2
    },
@@ -938,7 +938,7 @@
     "title": "Review CFMoto C4, C5 e C6 Pro – ‘C’ de complementos",
     "url": "https://www.youtube.com/watch?v=ExECYtRehgw",
     "date": "2026-07-10",
-    "views": 2043,
+    "views": 2049,
     "likes": 12,
     "comments": 1
    },
@@ -956,7 +956,7 @@
     "title": "Review Nexx X.Rally: será este o capacete de aventura mais completo neste momento?",
     "url": "https://www.youtube.com/watch?v=2adzVJkQYWs",
     "date": "2026-07-08",
-    "views": 2826,
+    "views": 2827,
     "likes": 24,
     "comments": 3
    },
@@ -965,7 +965,7 @@
     "title": "Review Ducati Multistrada V4 Rally: Será esta a moto certa para ir mais longe em qualquer terreno?",
     "url": "https://www.youtube.com/watch?v=PiUi2v_D3Xs",
     "date": "2026-07-06",
-    "views": 8739,
+    "views": 8745,
     "likes": 48,
     "comments": 3
    },
@@ -974,7 +974,7 @@
     "title": "Teste Ducati DesertX – Eficácia off-road",
     "url": "https://www.youtube.com/watch?v=JxAEf0IVv1U",
     "date": "2026-07-03",
-    "views": 4037,
+    "views": 4039,
     "likes": 36,
     "comments": 2
    },
@@ -992,7 +992,7 @@
     "title": "Teste Honda CB500 Hornet E-Clutch – Vale a pena?",
     "url": "https://www.youtube.com/watch?v=sivUv5f1UB8",
     "date": "2026-06-30",
-    "views": 8042,
+    "views": 8058,
     "likes": 44,
     "comments": 3
    },
@@ -1046,7 +1046,7 @@
     "title": "SportCast Ep.8 | O regresso de Miguel Oliveira",
     "url": "https://www.youtube.com/watch?v=i5lThPdqTOU",
     "date": "2026-06-15",
-    "views": 2024,
+    "views": 2025,
     "likes": 77,
     "comments": 10
    },
@@ -1055,7 +1055,7 @@
     "title": "Teste Norton Manx R – A superbike disruptiva",
     "url": "https://www.youtube.com/watch?v=8Cfw_zEJtFQ",
     "date": "2026-06-12",
-    "views": 1328,
+    "views": 1329,
     "likes": 11,
     "comments": 0
    },
@@ -1091,7 +1091,7 @@
     "title": "Teste Kawasaki KLE 500 - A trail ideal para a tua próxima aventura?",
     "url": "https://www.youtube.com/watch?v=WFBUcHnBRD4",
     "date": "2026-06-03",
-    "views": 4970,
+    "views": 4973,
     "likes": 55,
     "comments": 4
    },
@@ -1127,7 +1127,7 @@
     "title": "Testámos a nova BMW R 1300 RT — conforto de luxo e alma desportiva",
     "url": "https://www.youtube.com/watch?v=HBjPdO_ch7E",
     "date": "2026-05-19",
-    "views": 6949,
+    "views": 6951,
     "likes": 73,
     "comments": 4
    },
@@ -1163,7 +1163,7 @@
     "title": "2026 Yamaha R7 – O teste em estrada e no Circuito do Sol",
     "url": "https://www.youtube.com/watch?v=3OVSLrEHZVg",
     "date": "2026-05-08",
-    "views": 19558,
+    "views": 19560,
     "likes": 61,
     "comments": 1
    },
@@ -1190,7 +1190,7 @@
     "title": "SportCast Ep. 3 | Miguel Oliveira novamente azarado no SBK na Hungria",
     "url": "https://www.youtube.com/watch?v=ID2qfPl0v08",
     "date": "2026-05-04",
-    "views": 4407,
+    "views": 4408,
     "likes": 123,
     "comments": 18
    },
@@ -1208,7 +1208,7 @@
     "title": "BMW F 450 GS - O teste à nova trail A2 com a inovadora embraiagem automática ERC",
     "url": "https://www.youtube.com/watch?v=-XUi-0lY5hs",
     "date": "2026-04-29",
-    "views": 16682,
+    "views": 16686,
     "likes": 182,
     "comments": 4
    },
@@ -1244,7 +1244,7 @@
     "title": "Revista Motojornal | SportCast Ep.1 – WSBK em Assen, EWC e MotoGP em Jerez",
     "url": "https://www.youtube.com/watch?v=gtpsrsLLUv0",
     "date": "2026-04-20",
-    "views": 4716,
+    "views": 4721,
     "likes": 121,
     "comments": 4
    },
@@ -1253,7 +1253,7 @@
     "title": "Revista Motojornal | MotoCast Ep.2 – O passado, o presente e o futuro do Grupo Multimoto",
     "url": "https://www.youtube.com/watch?v=GzsObpDPlAk",
     "date": "2026-04-16",
-    "views": 6828,
+    "views": 6830,
     "likes": 44,
     "comments": 3
    },
@@ -1262,7 +1262,7 @@
     "title": "Revista Motojornal | MotoCast Ep.1 - O podcast com os temas do momento no mundo das motos",
     "url": "https://www.youtube.com/watch?v=buzvq7Iwrtk",
     "date": "2026-04-09",
-    "views": 4897,
+    "views": 4898,
     "likes": 105,
     "comments": 10
    },
@@ -1271,7 +1271,7 @@
     "title": "Yamaha Ténéré 700 World Raid – A análise completa à aventureira de longo curso",
     "url": "https://www.youtube.com/watch?v=9SBqi6Dd33Q",
     "date": "2026-04-07",
-    "views": 9285,
+    "views": 9286,
     "likes": 82,
     "comments": 3
    },
@@ -1280,7 +1280,7 @@
     "title": "Kove 800X GT - Uma trail com mais capacidades de estradista e alma de aventura",
     "url": "https://www.youtube.com/watch?v=Zlz-AMqSEzs",
     "date": "2026-04-06",
-    "views": 7025,
+    "views": 7026,
     "likes": 91,
     "comments": 0
    },
@@ -1298,7 +1298,7 @@
     "title": "Honda E-Clutch na Transalp e Hornet — Teste completo no Algarve | Embraiagem automática em ação",
     "url": "https://www.youtube.com/watch?v=OnU-psXBxh0",
     "date": "2026-03-24",
-    "views": 24689,
+    "views": 24696,
     "likes": 111,
     "comments": 4
    },
@@ -1343,7 +1343,7 @@
     "title": "Ducati Monster - O teste à Monster dos tempos modernos",
     "url": "https://www.youtube.com/watch?v=a0ctl590CUE",
     "date": "2026-03-02",
-    "views": 4994,
+    "views": 4995,
     "likes": 37,
     "comments": 1
    },
@@ -1352,7 +1352,7 @@
     "title": "Honda SH125i - O teste à rainha da mobilidade urbana",
     "url": "https://www.youtube.com/watch?v=9IZqlEP7taI",
     "date": "2026-02-17",
-    "views": 11059,
+    "views": 11062,
     "likes": 36,
     "comments": 2
    },
@@ -1361,7 +1361,7 @@
     "title": "BMW Motorrad R 12 GS - O teste mais completo no O Nosso Dakar",
     "url": "https://www.youtube.com/watch?v=ynmzojRLcpg",
     "date": "2026-02-15",
-    "views": 10168,
+    "views": 10170,
     "likes": 81,
     "comments": 1
    },
@@ -1379,7 +1379,7 @@
     "title": "Teste Honda NX500 - Cheia de potencial!",
     "url": "https://www.youtube.com/watch?v=mcjE_6wPuOc",
     "date": "2026-01-31",
-    "views": 38458,
+    "views": 38462,
     "likes": 188,
     "comments": 8
    },
@@ -1388,7 +1388,7 @@
     "title": "Honda CRF1100L Africa Twin VS XL750 Transalp - Qual é a melhor para si?",
     "url": "https://www.youtube.com/watch?v=cAPIVKbRn-0",
     "date": "2025-12-31",
-    "views": 6180,
+    "views": 6190,
     "likes": 231,
     "comments": 5
    },
@@ -1397,7 +1397,7 @@
     "title": "Honda CRF300 Rally - Será esta a moto ideal para aventuras sem complicações?",
     "url": "https://www.youtube.com/watch?v=BPS4xVBQjnI",
     "date": "2025-12-23",
-    "views": 18809,
+    "views": 18810,
     "likes": 122,
     "comments": 9
    },
@@ -1415,7 +1415,7 @@
     "title": "A Honda CB1000GT é a sport tourer com dupla personalidade",
     "url": "https://www.youtube.com/watch?v=qbU6SH13Ypo",
     "date": "2025-11-29",
-    "views": 30429,
+    "views": 30433,
     "likes": 153,
     "comments": 11
    },
@@ -1460,7 +1460,7 @@
     "title": "Entrevista com António Pinto – AJP no EICMA 2025",
     "url": "https://www.youtube.com/watch?v=9QC09eT6byg",
     "date": "2025-11-07",
-    "views": 4955,
+    "views": 4956,
     "likes": 208,
     "comments": 9
    },
@@ -1469,7 +1469,7 @@
     "title": "Suzuki GSX-8T & GSX-8TT – O poder da estética e da condução pura",
     "url": "https://www.youtube.com/watch?v=33MSeVWIkz8",
     "date": "2025-11-04",
-    "views": 16095,
+    "views": 16096,
     "likes": 59,
     "comments": 3
    },
@@ -1496,7 +1496,7 @@
     "title": "A nova Ducati Multistrada V2 S é um verdadeiro canivete suíço!",
     "url": "https://www.youtube.com/watch?v=e6qY4jKwMBw",
     "date": "2025-10-22",
-    "views": 5407,
+    "views": 5410,
     "likes": 198,
     "comments": 7
    },
@@ -1505,7 +1505,7 @@
     "title": "Testámos a nova Yamaha YZ450F que promete controlo total!",
     "url": "https://www.youtube.com/watch?v=NkGi6wNfzxs",
     "date": "2025-10-05",
-    "views": 556,
+    "views": 558,
     "likes": 13,
     "comments": 0
    },
@@ -1532,7 +1532,7 @@
     "title": "Fantástica viagem pela Croácia para testar os novos Bridgestone Battlax T33",
     "url": "https://www.youtube.com/watch?v=WollAm59BX4",
     "date": "2025-08-21",
-    "views": 914,
+    "views": 915,
     "likes": 19,
     "comments": 3
    },
@@ -1541,7 +1541,7 @@
     "title": "Será esta a supernaked mais alucinante? Testámos a nova Ducati Streetfighter V4 S",
     "url": "https://www.youtube.com/watch?v=cTdrOgYoj6Y",
     "date": "2025-07-09",
-    "views": 1256,
+    "views": 1257,
     "likes": 44,
     "comments": 1
    },
@@ -1568,7 +1568,7 @@
     "title": "Ducati Streetfighter V2 S - A mais equilibrada",
     "url": "https://www.youtube.com/watch?v=Oc01QJWONsY",
     "date": "2025-05-15",
-    "views": 1440,
+    "views": 1442,
     "likes": 35,
     "comments": 5
    },
@@ -1577,7 +1577,7 @@
     "title": "Yamaha TMax Tech Max - Fórmula Vencedora",
     "url": "https://www.youtube.com/watch?v=KaTJ44r-S-8",
     "date": "2025-05-02",
-    "views": 3389,
+    "views": 3390,
     "likes": 65,
     "comments": 4
    },
@@ -1586,7 +1586,7 @@
     "title": "Yamaha MT-07 e MT-07 Y-AMT - Mais madura, mas sempre hooligan!",
     "url": "https://www.youtube.com/watch?v=8_Xx5CXncFE",
     "date": "2025-05-01",
-    "views": 1795,
+    "views": 1797,
     "likes": 52,
     "comments": 2
    },
@@ -1622,7 +1622,7 @@
     "title": "Yamaha R9: Será a nova Campeã de Supersport? 🏆🔥",
     "url": "https://www.youtube.com/watch?v=nCpkJ6BSzmE",
     "date": "2025-04-02",
-    "views": 5668,
+    "views": 5669,
     "likes": 209,
     "comments": 9
    },
@@ -1631,7 +1631,7 @@
     "title": "Ducati Panigale V2: Menos peso, mais eficiência",
     "url": "https://www.youtube.com/watch?v=e7xXcD0m7ck",
     "date": "2025-03-26",
-    "views": 1510,
+    "views": 1514,
     "likes": 63,
     "comments": 2
    },
@@ -1676,8 +1676,8 @@
     "title": "Com mais conforto e equipamento, a Yamaha NMAX 125 perdeu carácter?",
     "url": "https://www.youtube.com/watch?v=LuCkh9xNWks",
     "date": "2025-01-31",
-    "views": 8733,
-    "likes": 145,
+    "views": 8742,
+    "likes": 146,
     "comments": 3
    },
    {
@@ -1721,7 +1721,7 @@
     "title": "Honda NT1100 - Mais eletrónica faz desta moto a turística perfeita?",
     "url": "https://www.youtube.com/watch?v=daCNJt4VZxw",
     "date": "2024-12-18",
-    "views": 7522,
+    "views": 7526,
     "likes": 169,
     "comments": 12
    },
@@ -1730,7 +1730,7 @@
     "title": "Adventure, a versão grande da BMW R 1300 GS está ainda maior. Será melhor?",
     "url": "https://www.youtube.com/watch?v=6nDKOo_oDps",
     "date": "2024-12-06",
-    "views": 16721,
+    "views": 16727,
     "likes": 428,
     "comments": 31
    },
@@ -1739,7 +1739,7 @@
     "title": "Kove 800X Pro - Sim, é este!",
     "url": "https://www.youtube.com/watch?v=FutNdDCeOsA",
     "date": "2024-11-29",
-    "views": 6294,
+    "views": 6297,
     "likes": 123,
     "comments": 3
    },
@@ -1793,7 +1793,7 @@
     "title": "Yamaha Y-AMT: Prazer de condução com caixa automática",
     "url": "https://www.youtube.com/watch?v=odjSsm0pzdM",
     "date": "2024-09-28",
-    "views": 3257,
+    "views": 3259,
     "likes": 114,
     "comments": 8
    },
@@ -1820,7 +1820,7 @@
     "title": "Surpreendentemente melhor - Honda CBR600RR 2024",
     "url": "https://www.youtube.com/watch?v=6IP52-vAG1k",
     "date": "2024-04-30",
-    "views": 25408,
+    "views": 25413,
     "likes": 501,
     "comments": 20
    },
@@ -1847,7 +1847,7 @@
     "title": "Honda E-Clutch - Fácil, fácil !!!",
     "url": "https://www.youtube.com/watch?v=XBpB1ijLgVs",
     "date": "2024-04-18",
-    "views": 8752,
+    "views": 8755,
     "likes": 299,
     "comments": 14
    },
@@ -1955,7 +1955,7 @@
     "title": "Triumph Scrambler 1200 X e XE 2024: O Duelo Entre Acessibilidade e Desempenho Off-Road",
     "url": "https://www.youtube.com/watch?v=E5jAmQJnldU",
     "date": "2023-11-28",
-    "views": 6875,
+    "views": 6876,
     "likes": 246,
     "comments": 6
    },
@@ -2054,7 +2054,7 @@
     "title": "TESTE - Benelli TRK 702, o primeiro ensaio a esta novíssima trail de média cilindrada",
     "url": "https://www.youtube.com/watch?v=YLfqkqIYntI",
     "date": "2023-09-21",
-    "views": 16033,
+    "views": 16034,
     "likes": 239,
     "comments": 3
    },
@@ -2063,7 +2063,7 @@
     "title": "TESTE - VOGE 525 DSX ensaiada durante dois dias nos Pirinéus",
     "url": "https://www.youtube.com/watch?v=QElBRL1XADo",
     "date": "2023-08-31",
-    "views": 23929,
+    "views": 23931,
     "likes": 474,
     "comments": 32
    },
@@ -2108,7 +2108,7 @@
     "title": "Descubra a dinâmica e confortável Moto Guzzi V100 Mandello S",
     "url": "https://www.youtube.com/watch?v=2j7vn0LPNtk",
     "date": "2023-04-15",
-    "views": 2842,
+    "views": 2843,
     "likes": 94,
     "comments": 3
    },
@@ -2144,7 +2144,7 @@
     "title": "TESTE - Honda Transalp 750",
     "url": "https://www.youtube.com/watch?v=Fq8Vap8AUEk",
     "date": "2023-03-14",
-    "views": 33015,
+    "views": 33017,
     "likes": 901,
     "comments": 62
    },
@@ -2180,7 +2180,7 @@
     "title": "TESTE com QJMOTOR SRK400",
     "url": "https://www.youtube.com/watch?v=oo8EFETJi4s",
     "date": "2022-12-02",
-    "views": 6455,
+    "views": 6456,
     "likes": 192,
     "comments": 21
    },
@@ -2522,7 +2522,7 @@
     "title": "Teste BMW CE 04",
     "url": "https://www.youtube.com/watch?v=L7YqsZdOqjk",
     "date": "2022-02-02",
-    "views": 9499,
+    "views": 9500,
     "likes": 186,
     "comments": 5
    },
@@ -2684,7 +2684,7 @@
     "title": "Aprilia Tuono 660 - Bela e Poderosa",
     "url": "https://www.youtube.com/watch?v=95OZdeQlljU",
     "date": "2021-04-30",
-    "views": 1974,
+    "views": 1976,
     "likes": 53,
     "comments": 2
    },
@@ -2963,7 +2963,7 @@
     "title": "Midland Bike Guardian -Review",
     "url": "https://www.youtube.com/watch?v=h-ax6aAmLsA",
     "date": "2020-04-10",
-    "views": 7877,
+    "views": 7882,
     "likes": 29,
     "comments": 3
    },
@@ -3265,8 +3265,8 @@
     "comments": 0
    }
   ],
-  "views_total": 1316046,
-  "likes_total": 23274,
+  "views_total": 1317236,
+  "likes_total": 23282,
   "comments_total": 1310,
   "views_known_count": 303,
   "likes_known_count": 303,
@@ -3358,6 +3358,19 @@
    "yt_comments": 1310,
    "yt_videos": 303,
    "yt_subscribers": 10300
+  },
+  {
+   "at": "2026-12-19T13:34:04+00:00",
+   "ig_followers": 15587,
+   "ig_likes": 2740,
+   "ig_comments": 45,
+   "fb_likes": 1809,
+   "fb_comments": 71,
+   "yt_views": 1317236,
+   "yt_likes": 23282,
+   "yt_comments": 1310,
+   "yt_videos": 303,
+   "yt_subscribers": 10400
   }
  ]
 }
