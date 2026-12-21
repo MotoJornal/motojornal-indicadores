@@ -68,6 +68,18 @@ main{padding:18px 16px 8px}
 .pie-value small{display:block;font-size:11px;color:var(--muted);font-weight:700}
 .pie-cap{font-size:12px;line-height:1.45;color:var(--muted2);margin-top:13px}
 @media (max-width:380px){.pie-wrap{align-items:flex-start}.pie-svg{flex-basis:118px;width:118px;height:118px}}
+.daily-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.daily-card h3{font-size:20px;font-weight:900;letter-spacing:-.3px;margin:0 0 4px}
+.daily-card .sub{font-size:12.5px;color:var(--muted2);line-height:1.45;margin-bottom:12px}
+.daily-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.daily-table th{text-align:right;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase;padding:8px 4px;border-bottom:1px solid var(--line)}
+.daily-table th:first-child{text-align:left}
+.daily-table td{text-align:right;padding:9px 4px;border-bottom:1px solid #223842;vertical-align:top}
+.daily-table td:first-child{text-align:left;font-weight:800;white-space:nowrap}
+.daily-table tr:last-child td{border-bottom:0}
+.daily-table .delta{font-weight:900}
+.daily-table .delta.up{color:#7EE2A0}.daily-table .delta.down{color:#FF9B8A}.daily-table .delta.flat{color:var(--muted)}
+.daily-table .total{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px}
 .stat .n{font-size:27px;font-weight:900;letter-spacing:-.4px}
@@ -145,7 +157,7 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
-const APP_VERSION='20';
+const APP_VERSION='21';
 let DATA=null, VIEW='resumo', installEvent=null;
 const UMAMI_WEBSITE_ID='d874e0ec-d3d8-448d-98b0-fac09a630c5e';
 const analyticsQueue=[];
@@ -492,6 +504,26 @@ function viewFacebook(){
     ${sortedItems(fb.posts,'facebook').slice(0,20).map(p=>postCard(p,'FACEBOOK','REAÇÕES')).join('')}
     <div class="note"><span class="tag">NOTA</span><br>Sem acesso à gestão da Página, o Facebook mostra as <b>publicações conhecidas</b> e as suas reações. Uma publicação muito recente pode demorar a aparecer.</div>`;
 }
+
+function dailyTable(){
+  const hist=(DATA.history||[]).filter(h=>h&&h.at);
+  if(hist.length<2) return '';
+  const cell=(cur,prev)=>{
+    if(cur==null) return '<span class="delta flat">—</span>';
+    if(prev==null) return `<span class="delta flat">—</span><span class="total">${fmt(cur)}</span>`;
+    const d=cur-prev, cls=d>0?'up':(d<0?'down':'flat');
+    return `<span class="delta ${cls}">${signedFmt(d)}</span><span class="total">${fmt(cur)}</span>`;
+  };
+  const rows=hist.map((h,i)=>{
+    const prev=hist[i-1]||{};
+    return {h,ig:cell(h.ig_followers,prev.ig_followers),yt:cell(h.yt_subscribers,prev.yt_subscribers),
+      fb:cell(h.fb_followers,prev.fb_followers)};
+  }).reverse().slice(0,14);
+  return `<div class="daily-card"><h3>Evolução diária</h3>
+    <div class="sub">Aumento de seguidores face à recolha do dia anterior, com o total por baixo. No Facebook ainda não temos o número exato de seguidores dia a dia, só o valor aproximado de ~${fmt(DATA.facebook.followers_approx)}.</div>
+    <table class="daily-table"><thead><tr><th>Dia</th><th>Instagram</th><th>YouTube</th><th>Facebook</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td>${dFmt(r.h.at.slice(0,10))}</td><td>${r.ig}</td><td>${r.yt}</td><td>${r.fb}</td></tr>`).join('')}</tbody></table></div>`;
+}
 function viewMais(){
   const hist=DATA.history||[];
   const first=hist[0], last=hist[hist.length-1];
@@ -517,6 +549,7 @@ function viewMais(){
       ${chart()}
     </section>
     ${growth}
+    ${dailyTable()}
     ${interactionsPie()}
     <div class="note"><span class="tag">NOTIFICAÇÕES</span>
       <p style="margin:0" id="notif-status">${notificationStatus()}</p>
