@@ -157,7 +157,7 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n==null?'—':Number(n).toLocaleString('pt-PT');
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):'';
-const APP_VERSION='21';
+const APP_VERSION='22';
 let DATA=null, VIEW='resumo', installEvent=null;
 const UMAMI_WEBSITE_ID='d874e0ec-d3d8-448d-98b0-fac09a630c5e';
 const analyticsQueue=[];
@@ -524,6 +524,36 @@ function dailyTable(){
     <table class="daily-table"><thead><tr><th>Dia</th><th>Instagram</th><th>YouTube</th><th>Facebook</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><td>${dFmt(r.h.at.slice(0,10))}</td><td>${r.ig}</td><td>${r.yt}</td><td>${r.fb}</td></tr>`).join('')}</tbody></table></div>`;
 }
+function periodTable(){
+  const hist=(DATA.history||[]).filter(h=>h&&h.at).slice().sort((a,b)=>a.at<b.at?-1:1);
+  if(hist.length<2) return '';
+  const last=hist[hist.length-1];
+  const end=new Date(last.at);
+  const atOrBefore=(date,key)=>{
+    let found=null;
+    for(const h of hist){ if(new Date(h.at)<=date && h[key]!=null) found=h; }
+    return found;
+  };
+  const gain=(start,endDate,key)=>{
+    const a=atOrBefore(start,key), b=atOrBefore(endDate,key);
+    if(!a||!b||a===b) return '<span class="delta flat">sem dados</span>';
+    const d=b[key]-a[key], cls=d>0?'up':(d<0?'down':'flat');
+    const partial=new Date(a.at)>start;
+    const days=Math.round((new Date(b.at)-new Date(a.at))/86400000);
+    return `<span class="delta ${cls}">${signedFmt(d)}</span><span class="total">${partial?days+' dias registados':'total '+fmt(b[key])}</span>`;
+  };
+  const periods=[0,1,2].map(i=>{
+    const e=new Date(end.getTime()-i*30*86400000);
+    const st=new Date(e.getTime()-30*86400000);
+    const label=i===0?'Últimos 30 dias':(i===1?'30 dias antes':'60 a 90 dias atrás');
+    return {label,st,e};
+  });
+  return `<div class="daily-card"><h3>Novos seguidores por período</h3>
+    <div class="sub">Ganho líquido em cada bloco de 30 dias. O histórico começou a ${dFmt(hist[0].at.slice(0,10))}, por isso o primeiro bloco ainda é parcial e os anteriores só ganham valores com o tempo. No Facebook não há número exato de seguidores dia a dia.</div>
+    <table class="daily-table"><thead><tr><th>Período</th><th>Instagram</th><th>YouTube</th><th>Facebook</th></tr></thead>
+    <tbody>${periods.map(p=>`<tr><td>${p.label}</td><td>${gain(p.st,p.e,'ig_followers')}</td><td>${gain(p.st,p.e,'yt_subscribers')}</td><td>${gain(p.st,p.e,'fb_followers')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
 function viewMais(){
   const hist=DATA.history||[];
   const first=hist[0], last=hist[hist.length-1];
@@ -549,6 +579,7 @@ function viewMais(){
       ${chart()}
     </section>
     ${growth}
+    ${periodTable()}
     ${dailyTable()}
     ${interactionsPie()}
     <div class="note"><span class="tag">NOTIFICAÇÕES</span>
